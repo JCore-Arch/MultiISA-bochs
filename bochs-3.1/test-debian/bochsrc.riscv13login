@@ -1,0 +1,28 @@
+#=========================================================================
+# Bochs RISC-V64: Debian 13 nocloud riscv64, GUI, boot to root shell
+#
+# Uses the provisioned test copy (machine-id set, root password "bochs",
+# serial-getty@ttyS0 autologin, journald Storage=none/ForwardToKMsg=no).
+# Slow/irrelevant units are masked so the GUI login test reaches getty
+# deterministically even on loaded hosts.
+# Prepare it with tools/prepare_boot_images.sh.
+#=========================================================================
+megs: 256
+
+cpu: ips=100000000
+
+arch: riscv64
+machine: virt_riscv
+
+firmware: file="boot.fs/riscv-boot/opensbi19-clean-linux.bin", format=raw, address=0x80000000
+initrd: file="boot.fs/riscv-boot/initrd-vio.img", address=0x84000000
+bootargs: "root=PARTUUID=0692ea27-98d7-4f7c-8c8b-37eb40444e8b ro console=ttyS0 earlycon=uart8250,mmio,0x10000000 devtmpfs.mount=1 quiet systemd.show_status=1 apparmor=0 cryptomgr.notests initcall_blacklist=crypto_kdf108_init,jent_mod_init,init_encrypted systemd.mask=apparmor.service systemd.mask=systemd-networkd.service systemd.mask=systemd-networkd.socket systemd.mask=grub-common.service systemd.mask=e2scrub_reap.service systemd.mask=systemd-fsck@.service"
+virtio_blk: file="boot.fs/riscv-boot/debian-13-nocloud-riscv64-test.raw"
+
+display_library: win32
+
+log: logs/bochsout-riscv13login.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

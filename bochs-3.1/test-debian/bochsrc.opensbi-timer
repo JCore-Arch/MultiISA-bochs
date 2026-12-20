@@ -1,0 +1,17 @@
+#=========================================================================
+# Bochs multi-ISA: OpenSBI fw_jump + S-mode SBI set_timer test
+#=========================================================================
+megs: 128
+
+arch: riscv64
+machine: virt_riscv
+
+firmware: file="bochs-3.1/test-debian/opensbi-timer.bin", format=raw, address=0x80000000
+
+display_library: nogui
+
+log: logs/bochsout-opensbi-timer.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

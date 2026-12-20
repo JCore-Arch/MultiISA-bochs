@@ -1,0 +1,20 @@
+#=========================================================================
+# Bochs LinxISA: login-enabled initramfs (nogui, automated UART test)
+#=========================================================================
+megs: 256
+
+arch: linxisa
+machine: virt_linx
+
+firmware: file="boot.fs/linx-boot/linx-vmlinux.elf", format=elf
+initrd: file="boot.fs/linx-boot/linx-initramfs-login.cpio", address=0xE00000
+
+bootargs: "lpj=1000000 loglevel=8 console=ttyS0 panic=-1"
+
+display_library: nogui
+
+log: logs/bochsout-linx-login-nogui.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

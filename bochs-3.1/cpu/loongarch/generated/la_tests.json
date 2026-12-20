@@ -1,0 +1,3548 @@
+{
+  "isa": "loongarch64",
+  "tests": [
+    {
+      "isa": "loongarch64",
+      "name": "asrtgt_d",
+      "mnemonic": "asrtgt_d",
+      "opcode_id": 48,
+      "length": 4,
+      "mask": 4294934559,
+      "match": 98304,
+      "encoding": 98304,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "asrtle_d",
+      "mnemonic": "asrtle_d",
+      "opcode_id": 49,
+      "length": 4,
+      "mask": 4294934559,
+      "match": 65536,
+      "encoding": 65536,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bitrev_4b",
+      "mnemonic": "bitrev_4b",
+      "opcode_id": 55,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 18432,
+      "encoding": 18432,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bitrev_8b",
+      "mnemonic": "bitrev_8b",
+      "opcode_id": 56,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 19456,
+      "encoding": 19456,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bitrev_d",
+      "mnemonic": "bitrev_d",
+      "opcode_id": 57,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 21504,
+      "encoding": 21504,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bitrev_w",
+      "mnemonic": "bitrev_w",
+      "opcode_id": 58,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 20480,
+      "encoding": 20480,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "clo_d",
+      "mnemonic": "clo_d",
+      "opcode_id": 72,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 8192,
+      "encoding": 8192,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "clo_w",
+      "mnemonic": "clo_w",
+      "opcode_id": 73,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 4096,
+      "encoding": 4096,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "clz_d",
+      "mnemonic": "clz_d",
+      "opcode_id": 74,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 9216,
+      "encoding": 9216,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "clz_w",
+      "mnemonic": "clz_w",
+      "opcode_id": 75,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 5120,
+      "encoding": 5120,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "cpucfg",
+      "mnemonic": "cpucfg",
+      "opcode_id": 76,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 27648,
+      "encoding": 27648,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "cto_d",
+      "mnemonic": "cto_d",
+      "opcode_id": 88,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 10240,
+      "encoding": 10240,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "cto_w",
+      "mnemonic": "cto_w",
+      "opcode_id": 89,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 6144,
+      "encoding": 6144,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ctz_d",
+      "mnemonic": "ctz_d",
+      "opcode_id": 90,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 11264,
+      "encoding": 11264,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ctz_w",
+      "mnemonic": "ctz_w",
+      "opcode_id": 91,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 7168,
+      "encoding": 7168,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ext_w_b",
+      "mnemonic": "ext_w_b",
+      "opcode_id": 99,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 23552,
+      "encoding": 23552,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ext_w_h",
+      "mnemonic": "ext_w_h",
+      "opcode_id": 100,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 22528,
+      "encoding": 22528,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "rdtime_d",
+      "mnemonic": "rdtime_d",
+      "opcode_id": 168,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 26624,
+      "encoding": 26624,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "rdtimeh_w",
+      "mnemonic": "rdtimeh_w",
+      "opcode_id": 169,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 25600,
+      "encoding": 25600,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "rdtimel_w",
+      "mnemonic": "rdtimel_w",
+      "opcode_id": 170,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 24576,
+      "encoding": 24576,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "revb_2h",
+      "mnemonic": "revb_2h",
+      "opcode_id": 171,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 12288,
+      "encoding": 12288,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "revb_2w",
+      "mnemonic": "revb_2w",
+      "opcode_id": 172,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 14336,
+      "encoding": 14336,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "revb_4h",
+      "mnemonic": "revb_4h",
+      "opcode_id": 173,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 13312,
+      "encoding": 13312,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "revb_d",
+      "mnemonic": "revb_d",
+      "opcode_id": 174,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 15360,
+      "encoding": 15360,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "revh_2w",
+      "mnemonic": "revh_2w",
+      "opcode_id": 175,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 16384,
+      "encoding": 16384,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "revh_d",
+      "mnemonic": "revh_d",
+      "opcode_id": 176,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 17408,
+      "encoding": 17408,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "add_d",
+      "mnemonic": "add_d",
+      "opcode_id": 1,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1081344,
+      "encoding": 1081344,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rk": {
+          "bits": "14:10",
+          "type": "gpr"
+        }
+      },
+      "disasm": "add_d {rd}, {rj}, {rk}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "add_w",
+      "mnemonic": "add_w",
+      "opcode_id": 2,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1048576,
+      "encoding": 1048576,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rk": {
+          "bits": "14:10",
+          "type": "gpr"
+        }
+      },
+      "disasm": "add_w {rd}, {rj}, {rk}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "and",
+      "mnemonic": "and",
+      "opcode_id": 45,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1343488,
+      "encoding": 1343488,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rk": {
+          "bits": "14:10",
+          "type": "gpr"
+        }
+      },
+      "disasm": "and {rd}, {rj}, {rk}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "andn",
+      "mnemonic": "andn",
+      "opcode_id": 47,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1474560,
+      "encoding": 1474560,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "break",
+      "mnemonic": "break",
+      "opcode_id": 64,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2752512,
+      "encoding": 2752512,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": "break 0x%x"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "crc_w_b_w",
+      "mnemonic": "crc_w_b_w",
+      "opcode_id": 77,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2359296,
+      "encoding": 2359296,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "crc_w_d_w",
+      "mnemonic": "crc_w_d_w",
+      "opcode_id": 78,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2457600,
+      "encoding": 2457600,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "crc_w_h_w",
+      "mnemonic": "crc_w_h_w",
+      "opcode_id": 79,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2392064,
+      "encoding": 2392064,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "crc_w_w_w",
+      "mnemonic": "crc_w_w_w",
+      "opcode_id": 80,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2424832,
+      "encoding": 2424832,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "crcc_w_b_w",
+      "mnemonic": "crcc_w_b_w",
+      "opcode_id": 81,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2490368,
+      "encoding": 2490368,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "crcc_w_d_w",
+      "mnemonic": "crcc_w_d_w",
+      "opcode_id": 82,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2588672,
+      "encoding": 2588672,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "crcc_w_h_w",
+      "mnemonic": "crcc_w_h_w",
+      "opcode_id": 83,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2523136,
+      "encoding": 2523136,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "crcc_w_w_w",
+      "mnemonic": "crcc_w_w_w",
+      "opcode_id": 84,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2555904,
+      "encoding": 2555904,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "dbcl",
+      "mnemonic": "dbcl",
+      "opcode_id": 93,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2785280,
+      "encoding": 2785280,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "div_d",
+      "mnemonic": "div_d",
+      "opcode_id": 94,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2228224,
+      "encoding": 2228224,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "div_du",
+      "mnemonic": "div_du",
+      "opcode_id": 95,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2293760,
+      "encoding": 2293760,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "div_w",
+      "mnemonic": "div_w",
+      "opcode_id": 96,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2097152,
+      "encoding": 2097152,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "div_wu",
+      "mnemonic": "div_wu",
+      "opcode_id": 97,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2162688,
+      "encoding": 2162688,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "maskeqz",
+      "mnemonic": "maskeqz",
+      "opcode_id": 144,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1245184,
+      "encoding": 1245184,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "masknez",
+      "mnemonic": "masknez",
+      "opcode_id": 145,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1277952,
+      "encoding": 1277952,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "mod_d",
+      "mnemonic": "mod_d",
+      "opcode_id": 146,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2260992,
+      "encoding": 2260992,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "mod_du",
+      "mnemonic": "mod_du",
+      "opcode_id": 147,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2326528,
+      "encoding": 2326528,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "mod_w",
+      "mnemonic": "mod_w",
+      "opcode_id": 148,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2129920,
+      "encoding": 2129920,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "mod_wu",
+      "mnemonic": "mod_wu",
+      "opcode_id": 149,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2195456,
+      "encoding": 2195456,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "mul_d",
+      "mnemonic": "mul_d",
+      "opcode_id": 150,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1933312,
+      "encoding": 1933312,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "mul_w",
+      "mnemonic": "mul_w",
+      "opcode_id": 151,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1835008,
+      "encoding": 1835008,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "mulh_d",
+      "mnemonic": "mulh_d",
+      "opcode_id": 152,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1966080,
+      "encoding": 1966080,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "mulh_du",
+      "mnemonic": "mulh_du",
+      "opcode_id": 153,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1998848,
+      "encoding": 1998848,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "mulh_w",
+      "mnemonic": "mulh_w",
+      "opcode_id": 154,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1867776,
+      "encoding": 1867776,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "mulh_wu",
+      "mnemonic": "mulh_wu",
+      "opcode_id": 155,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1900544,
+      "encoding": 1900544,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "mulw_d_w",
+      "mnemonic": "mulw_d_w",
+      "opcode_id": 156,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2031616,
+      "encoding": 2031616,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "mulw_d_wu",
+      "mnemonic": "mulw_d_wu",
+      "opcode_id": 157,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2064384,
+      "encoding": 2064384,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "nor",
+      "mnemonic": "nor",
+      "opcode_id": 158,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1310720,
+      "encoding": 1310720,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rk": {
+          "bits": "14:10",
+          "type": "gpr"
+        }
+      },
+      "disasm": "nor {rd}, {rj}, {rk}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "or",
+      "mnemonic": "or",
+      "opcode_id": 159,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1376256,
+      "encoding": 1376256,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rk": {
+          "bits": "14:10",
+          "type": "gpr"
+        }
+      },
+      "disasm": "or {rd}, {rj}, {rk}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "orn",
+      "mnemonic": "orn",
+      "opcode_id": 161,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1441792,
+      "encoding": 1441792,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "rotr_d",
+      "mnemonic": "rotr_d",
+      "opcode_id": 177,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1802240,
+      "encoding": 1802240,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "rotr_w",
+      "mnemonic": "rotr_w",
+      "opcode_id": 178,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1769472,
+      "encoding": 1769472,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "rotri_w",
+      "mnemonic": "rotri_w",
+      "opcode_id": 180,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 5013504,
+      "encoding": 5013504,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "sll_d",
+      "mnemonic": "sll_d",
+      "opcode_id": 183,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1605632,
+      "encoding": 1605632,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rk": {
+          "bits": "14:10",
+          "type": "gpr"
+        }
+      },
+      "disasm": "sll_d {rd}, {rj}, {rk}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "sll_w",
+      "mnemonic": "sll_w",
+      "opcode_id": 184,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1507328,
+      "encoding": 1507328,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "slli_w",
+      "mnemonic": "slli_w",
+      "opcode_id": 186,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 4227072,
+      "encoding": 4227072,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "slt",
+      "mnemonic": "slt",
+      "opcode_id": 187,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1179648,
+      "encoding": 1179648,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "sltu",
+      "mnemonic": "sltu",
+      "opcode_id": 189,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1212416,
+      "encoding": 1212416,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "sra_d",
+      "mnemonic": "sra_d",
+      "opcode_id": 191,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1671168,
+      "encoding": 1671168,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rk": {
+          "bits": "14:10",
+          "type": "gpr"
+        }
+      },
+      "disasm": "sra_d {rd}, {rj}, {rk}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "sra_w",
+      "mnemonic": "sra_w",
+      "opcode_id": 192,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1572864,
+      "encoding": 1572864,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "srai_w",
+      "mnemonic": "srai_w",
+      "opcode_id": 194,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 4751360,
+      "encoding": 4751360,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "srl_d",
+      "mnemonic": "srl_d",
+      "opcode_id": 195,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1638400,
+      "encoding": 1638400,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rk": {
+          "bits": "14:10",
+          "type": "gpr"
+        }
+      },
+      "disasm": "srl_d {rd}, {rj}, {rk}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "srl_w",
+      "mnemonic": "srl_w",
+      "opcode_id": 196,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1540096,
+      "encoding": 1540096,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "srli_w",
+      "mnemonic": "srli_w",
+      "opcode_id": 198,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 4489216,
+      "encoding": 4489216,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "sub_d",
+      "mnemonic": "sub_d",
+      "opcode_id": 217,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1146880,
+      "encoding": 1146880,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rk": {
+          "bits": "14:10",
+          "type": "gpr"
+        }
+      },
+      "disasm": "sub_d {rd}, {rj}, {rk}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "sub_w",
+      "mnemonic": "sub_w",
+      "opcode_id": 218,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1114112,
+      "encoding": 1114112,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rk": {
+          "bits": "14:10",
+          "type": "gpr"
+        }
+      },
+      "disasm": "sub_w {rd}, {rj}, {rk}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "syscall",
+      "mnemonic": "syscall",
+      "opcode_id": 219,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 2818048,
+      "encoding": 2818048,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": "syscall 0x%x"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "xor",
+      "mnemonic": "xor",
+      "opcode_id": 226,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 1409024,
+      "encoding": 1409024,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rk": {
+          "bits": "14:10",
+          "type": "gpr"
+        }
+      },
+      "disasm": "xor {rd}, {rj}, {rk}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "rotri_d",
+      "mnemonic": "rotri_d",
+      "opcode_id": 179,
+      "length": 4,
+      "mask": 4294901760,
+      "match": 5046272,
+      "encoding": 5046272,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "slli_d",
+      "mnemonic": "slli_d",
+      "opcode_id": 185,
+      "length": 4,
+      "mask": 4294901760,
+      "match": 4259840,
+      "encoding": 4259840,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "srai_d",
+      "mnemonic": "srai_d",
+      "opcode_id": 193,
+      "length": 4,
+      "mask": 4294901760,
+      "match": 4784128,
+      "encoding": 4784128,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "srli_d",
+      "mnemonic": "srli_d",
+      "opcode_id": 197,
+      "length": 4,
+      "mask": 4294901760,
+      "match": 4521984,
+      "encoding": 4521984,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "alsl_d",
+      "mnemonic": "alsl_d",
+      "opcode_id": 6,
+      "length": 4,
+      "mask": 4294836224,
+      "match": 2883584,
+      "encoding": 2883584,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "alsl_w",
+      "mnemonic": "alsl_w",
+      "opcode_id": 7,
+      "length": 4,
+      "mask": 4294836224,
+      "match": 262144,
+      "encoding": 262144,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "alsl_wu",
+      "mnemonic": "alsl_wu",
+      "opcode_id": 8,
+      "length": 4,
+      "mask": 4294836224,
+      "match": 393216,
+      "encoding": 393216,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bytepick_w",
+      "mnemonic": "bytepick_w",
+      "opcode_id": 70,
+      "length": 4,
+      "mask": 4294836224,
+      "match": 524288,
+      "encoding": 524288,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bytepick_d",
+      "mnemonic": "bytepick_d",
+      "opcode_id": 69,
+      "length": 4,
+      "mask": 4294705152,
+      "match": 786432,
+      "encoding": 786432,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bstrins_w",
+      "mnemonic": "bstrins_w",
+      "opcode_id": 66,
+      "length": 4,
+      "mask": 4292902912,
+      "match": 6291456,
+      "encoding": 6291456,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bstrpick_w",
+      "mnemonic": "bstrpick_w",
+      "opcode_id": 68,
+      "length": 4,
+      "mask": 4292902912,
+      "match": 6324224,
+      "encoding": 6324224,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bstrins_d",
+      "mnemonic": "bstrins_d",
+      "opcode_id": 65,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 8388608,
+      "encoding": 8388608,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bstrpick_d",
+      "mnemonic": "bstrpick_d",
+      "opcode_id": 67,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 12582912,
+      "encoding": 12582912,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "addi_d",
+      "mnemonic": "addi_d",
+      "opcode_id": 3,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 46137344,
+      "encoding": 46137344,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "si12": {
+          "bits": "21:10",
+          "type": "simm12"
+        }
+      },
+      "disasm": "addi_d {rd}, {rj}, {si12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "addi_w",
+      "mnemonic": "addi_w",
+      "opcode_id": 4,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 41943040,
+      "encoding": 41943040,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "si12": {
+          "bits": "21:10",
+          "type": "simm12"
+        }
+      },
+      "disasm": "addi_w {rd}, {rj}, {si12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "slti",
+      "mnemonic": "slti",
+      "opcode_id": 188,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 33554432,
+      "encoding": 33554432,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "sltui",
+      "mnemonic": "sltui",
+      "opcode_id": 190,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 37748736,
+      "encoding": 37748736,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "andi",
+      "mnemonic": "andi",
+      "opcode_id": 46,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 54525952,
+      "encoding": 54525952,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "ui12": {
+          "bits": "21:10",
+          "type": "uimm12"
+        }
+      },
+      "disasm": "andi {rd}, {rj}, {ui12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "lu52i_d",
+      "mnemonic": "lu52i_d",
+      "opcode_id": 143,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 50331648,
+      "encoding": 50331648,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "si12": {
+          "bits": "21:10",
+          "type": "simm12"
+        }
+      },
+      "disasm": "lu52i_d {rd}, {rj}, {si12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ori",
+      "mnemonic": "ori",
+      "opcode_id": 160,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 58720256,
+      "encoding": 58720256,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "ui12": {
+          "bits": "21:10",
+          "type": "uimm12"
+        }
+      },
+      "disasm": "ori {rd}, {rj}, {ui12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "xori",
+      "mnemonic": "xori",
+      "opcode_id": 227,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 62914560,
+      "encoding": 62914560,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "ui12": {
+          "bits": "21:10",
+          "type": "uimm12"
+        }
+      },
+      "disasm": "xori {rd}, {rj}, {ui12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "csrrd",
+      "mnemonic": "csrrd",
+      "opcode_id": 85,
+      "length": 4,
+      "mask": 4278191072,
+      "match": 67108864,
+      "encoding": 67108864,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "csr": {
+          "bits": "23:10",
+          "type": "csr"
+        }
+      },
+      "disasm": "csrrd {rd}, {csr}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "csrwr",
+      "mnemonic": "csrwr",
+      "opcode_id": 86,
+      "length": 4,
+      "mask": 4278191072,
+      "match": 67108896,
+      "encoding": 67108896,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "csr": {
+          "bits": "23:10",
+          "type": "csr"
+        }
+      },
+      "disasm": "csrwr {rd}, {csr}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "csrxchg",
+      "mnemonic": "csrxchg",
+      "opcode_id": 87,
+      "length": 4,
+      "mask": 4278190080,
+      "match": 67108864,
+      "encoding": 67108928,
+      "test_encoding": 67108928,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ertn",
+      "mnemonic": "ertn",
+      "opcode_id": 98,
+      "length": 4,
+      "mask": 4294967295,
+      "match": 105396224,
+      "encoding": 105396224,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "tlbclr",
+      "mnemonic": "tlbclr",
+      "opcode_id": 220,
+      "length": 4,
+      "mask": 4294967295,
+      "match": 105390080,
+      "encoding": 105390080,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "tlbfill",
+      "mnemonic": "tlbfill",
+      "opcode_id": 221,
+      "length": 4,
+      "mask": 4294967295,
+      "match": 105395200,
+      "encoding": 105395200,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "tlbflush",
+      "mnemonic": "tlbflush",
+      "opcode_id": 222,
+      "length": 4,
+      "mask": 4294967295,
+      "match": 105391104,
+      "encoding": 105391104,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "tlbrd",
+      "mnemonic": "tlbrd",
+      "opcode_id": 223,
+      "length": 4,
+      "mask": 4294967295,
+      "match": 105393152,
+      "encoding": 105393152,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "tlbsrch",
+      "mnemonic": "tlbsrch",
+      "opcode_id": 224,
+      "length": 4,
+      "mask": 4294967295,
+      "match": 105392128,
+      "encoding": 105392128,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "tlbwr",
+      "mnemonic": "tlbwr",
+      "opcode_id": 225,
+      "length": 4,
+      "mask": 4294967295,
+      "match": 105394176,
+      "encoding": 105394176,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "iocsrrd_b",
+      "mnemonic": "iocsrrd_b",
+      "opcode_id": 104,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 105381888,
+      "encoding": 105381888,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "iocsrrd_d",
+      "mnemonic": "iocsrrd_d",
+      "opcode_id": 105,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 105384960,
+      "encoding": 105384960,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "iocsrrd_h",
+      "mnemonic": "iocsrrd_h",
+      "opcode_id": 106,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 105382912,
+      "encoding": 105382912,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "iocsrrd_w",
+      "mnemonic": "iocsrrd_w",
+      "opcode_id": 107,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 105383936,
+      "encoding": 105383936,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "iocsrwr_b",
+      "mnemonic": "iocsrwr_b",
+      "opcode_id": 108,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 105385984,
+      "encoding": 105385984,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "iocsrwr_d",
+      "mnemonic": "iocsrwr_d",
+      "opcode_id": 109,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 105389056,
+      "encoding": 105389056,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "iocsrwr_h",
+      "mnemonic": "iocsrwr_h",
+      "opcode_id": 110,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 105387008,
+      "encoding": 105387008,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "iocsrwr_w",
+      "mnemonic": "iocsrwr_w",
+      "opcode_id": 111,
+      "length": 4,
+      "mask": 4294966272,
+      "match": 105388032,
+      "encoding": 105388032,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldpte",
+      "mnemonic": "ldpte",
+      "opcode_id": 129,
+      "length": 4,
+      "mask": 4294705183,
+      "match": 105119744,
+      "encoding": 105119744,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "idle",
+      "mnemonic": "idle",
+      "opcode_id": 102,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 105414656,
+      "encoding": 105414656,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "invtlb",
+      "mnemonic": "invtlb",
+      "opcode_id": 103,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 105480192,
+      "encoding": 105480192,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "lddir",
+      "mnemonic": "lddir",
+      "opcode_id": 120,
+      "length": 4,
+      "mask": 4294705152,
+      "match": 104857600,
+      "encoding": 104857600,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "cacop",
+      "mnemonic": "cacop",
+      "opcode_id": 71,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 100663296,
+      "encoding": 100663296,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ll_w",
+      "mnemonic": "ll_w",
+      "opcode_id": 140,
+      "length": 4,
+      "mask": 4278190080,
+      "match": 536870912,
+      "encoding": 536870912,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "sc_w",
+      "mnemonic": "sc_w",
+      "opcode_id": 182,
+      "length": 4,
+      "mask": 4278190080,
+      "match": 553648128,
+      "encoding": 553648128,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ll_d",
+      "mnemonic": "ll_d",
+      "opcode_id": 139,
+      "length": 4,
+      "mask": 4278190080,
+      "match": 570425344,
+      "encoding": 570425344,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "sc_d",
+      "mnemonic": "sc_d",
+      "opcode_id": 181,
+      "length": 4,
+      "mask": 4278190080,
+      "match": 587202560,
+      "encoding": 587202560,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldptr_w",
+      "mnemonic": "ldptr_w",
+      "opcode_id": 131,
+      "length": 4,
+      "mask": 4278190080,
+      "match": 603979776,
+      "encoding": 603979776,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stptr_w",
+      "mnemonic": "stptr_w",
+      "opcode_id": 212,
+      "length": 4,
+      "mask": 4278190080,
+      "match": 620756992,
+      "encoding": 620756992,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldptr_d",
+      "mnemonic": "ldptr_d",
+      "opcode_id": 130,
+      "length": 4,
+      "mask": 4278190080,
+      "match": 637534208,
+      "encoding": 637534208,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stptr_d",
+      "mnemonic": "stptr_d",
+      "opcode_id": 211,
+      "length": 4,
+      "mask": 4278190080,
+      "match": 654311424,
+      "encoding": 654311424,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ld_b",
+      "mnemonic": "ld_b",
+      "opcode_id": 113,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 671088640,
+      "encoding": 671088640,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "si12": {
+          "bits": "21:10",
+          "type": "simm12"
+        }
+      },
+      "disasm": "ld_b {rd}, {rj}, {si12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ld_d",
+      "mnemonic": "ld_d",
+      "opcode_id": 115,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 683671552,
+      "encoding": 683671552,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "si12": {
+          "bits": "21:10",
+          "type": "simm12"
+        }
+      },
+      "disasm": "ld_d {rd}, {rj}, {si12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ld_h",
+      "mnemonic": "ld_h",
+      "opcode_id": 116,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 675282944,
+      "encoding": 675282944,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "si12": {
+          "bits": "21:10",
+          "type": "simm12"
+        }
+      },
+      "disasm": "ld_h {rd}, {rj}, {si12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ld_w",
+      "mnemonic": "ld_w",
+      "opcode_id": 118,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 679477248,
+      "encoding": 679477248,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "si12": {
+          "bits": "21:10",
+          "type": "simm12"
+        }
+      },
+      "disasm": "ld_w {rd}, {rj}, {si12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "st_b",
+      "mnemonic": "st_b",
+      "opcode_id": 199,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 687865856,
+      "encoding": 687865856,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "si12": {
+          "bits": "21:10",
+          "type": "simm12"
+        }
+      },
+      "disasm": "st_b {rd}, {rj}, {si12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "st_d",
+      "mnemonic": "st_d",
+      "opcode_id": 200,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 700448768,
+      "encoding": 700448768,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "si12": {
+          "bits": "21:10",
+          "type": "simm12"
+        }
+      },
+      "disasm": "st_d {rd}, {rj}, {si12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "st_h",
+      "mnemonic": "st_h",
+      "opcode_id": 201,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 692060160,
+      "encoding": 692060160,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "si12": {
+          "bits": "21:10",
+          "type": "simm12"
+        }
+      },
+      "disasm": "st_h {rd}, {rj}, {si12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "st_w",
+      "mnemonic": "st_w",
+      "opcode_id": 202,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 696254464,
+      "encoding": 696254464,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "si12": {
+          "bits": "21:10",
+          "type": "simm12"
+        }
+      },
+      "disasm": "st_w {rd}, {rj}, {si12}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ld_bu",
+      "mnemonic": "ld_bu",
+      "opcode_id": 114,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 704643072,
+      "encoding": 704643072,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ld_hu",
+      "mnemonic": "ld_hu",
+      "opcode_id": 117,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 708837376,
+      "encoding": 708837376,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ld_wu",
+      "mnemonic": "ld_wu",
+      "opcode_id": 119,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 713031680,
+      "encoding": 713031680,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "preld",
+      "mnemonic": "preld",
+      "opcode_id": 166,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 717225984,
+      "encoding": 717225984,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "fld_s",
+      "mnemonic": "fld_s",
+      "opcode_id": 233,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 721420288,
+      "encoding": 721420288,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "fst_s",
+      "mnemonic": "fst_s",
+      "opcode_id": 237,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 725614592,
+      "encoding": 725614592,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "fld_d",
+      "mnemonic": "fld_d",
+      "opcode_id": 232,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 729808896,
+      "encoding": 729808896,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "fst_d",
+      "mnemonic": "fst_d",
+      "opcode_id": 236,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 734003200,
+      "encoding": 734003200,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "vld",
+      "mnemonic": "vld",
+      "opcode_id": 228,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 738197504,
+      "encoding": 738197504,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "vst",
+      "mnemonic": "vst",
+      "opcode_id": 230,
+      "length": 4,
+      "mask": 4290772992,
+      "match": 742391808,
+      "encoding": 742391808,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "fldx_s",
+      "mnemonic": "fldx_s",
+      "opcode_id": 235,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 942669824,
+      "encoding": 942669824,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "fldx_d",
+      "mnemonic": "fldx_d",
+      "opcode_id": 234,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 942931968,
+      "encoding": 942931968,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "fstx_s",
+      "mnemonic": "fstx_s",
+      "opcode_id": 239,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 943194112,
+      "encoding": 943194112,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "fstx_d",
+      "mnemonic": "fstx_d",
+      "opcode_id": 238,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 943456256,
+      "encoding": 943456256,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "vldx",
+      "mnemonic": "vldx",
+      "opcode_id": 229,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 943718400,
+      "encoding": 943718400,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "vstx",
+      "mnemonic": "vstx",
+      "opcode_id": 231,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 943980544,
+      "encoding": 943980544,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amadd_d",
+      "mnemonic": "amadd_d",
+      "opcode_id": 9,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 945913856,
+      "encoding": 945913856,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amadd_db_d",
+      "mnemonic": "amadd_db_d",
+      "opcode_id": 10,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946503680,
+      "encoding": 946503680,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amadd_db_w",
+      "mnemonic": "amadd_db_w",
+      "opcode_id": 11,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946470912,
+      "encoding": 946470912,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amadd_w",
+      "mnemonic": "amadd_w",
+      "opcode_id": 12,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 945881088,
+      "encoding": 945881088,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amand_d",
+      "mnemonic": "amand_d",
+      "opcode_id": 13,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 945979392,
+      "encoding": 945979392,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amand_db_d",
+      "mnemonic": "amand_db_d",
+      "opcode_id": 14,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946569216,
+      "encoding": 946569216,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amand_db_w",
+      "mnemonic": "amand_db_w",
+      "opcode_id": 15,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946536448,
+      "encoding": 946536448,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amand_w",
+      "mnemonic": "amand_w",
+      "opcode_id": 16,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 945946624,
+      "encoding": 945946624,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammax_d",
+      "mnemonic": "ammax_d",
+      "opcode_id": 17,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946176000,
+      "encoding": 946176000,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammax_db_d",
+      "mnemonic": "ammax_db_d",
+      "opcode_id": 18,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946765824,
+      "encoding": 946765824,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammax_db_du",
+      "mnemonic": "ammax_db_du",
+      "opcode_id": 19,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946896896,
+      "encoding": 946896896,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammax_db_w",
+      "mnemonic": "ammax_db_w",
+      "opcode_id": 20,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946733056,
+      "encoding": 946733056,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammax_db_wu",
+      "mnemonic": "ammax_db_wu",
+      "opcode_id": 21,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946864128,
+      "encoding": 946864128,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammax_du",
+      "mnemonic": "ammax_du",
+      "opcode_id": 22,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946307072,
+      "encoding": 946307072,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammax_w",
+      "mnemonic": "ammax_w",
+      "opcode_id": 23,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946143232,
+      "encoding": 946143232,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammax_wu",
+      "mnemonic": "ammax_wu",
+      "opcode_id": 24,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946274304,
+      "encoding": 946274304,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammin_d",
+      "mnemonic": "ammin_d",
+      "opcode_id": 25,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946241536,
+      "encoding": 946241536,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammin_db_d",
+      "mnemonic": "ammin_db_d",
+      "opcode_id": 26,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946831360,
+      "encoding": 946831360,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammin_db_du",
+      "mnemonic": "ammin_db_du",
+      "opcode_id": 27,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946962432,
+      "encoding": 946962432,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammin_db_w",
+      "mnemonic": "ammin_db_w",
+      "opcode_id": 28,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946798592,
+      "encoding": 946798592,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammin_db_wu",
+      "mnemonic": "ammin_db_wu",
+      "opcode_id": 29,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946929664,
+      "encoding": 946929664,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammin_du",
+      "mnemonic": "ammin_du",
+      "opcode_id": 30,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946372608,
+      "encoding": 946372608,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammin_w",
+      "mnemonic": "ammin_w",
+      "opcode_id": 31,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946208768,
+      "encoding": 946208768,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ammin_wu",
+      "mnemonic": "ammin_wu",
+      "opcode_id": 32,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946339840,
+      "encoding": 946339840,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amor_d",
+      "mnemonic": "amor_d",
+      "opcode_id": 33,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946044928,
+      "encoding": 946044928,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amor_db_d",
+      "mnemonic": "amor_db_d",
+      "opcode_id": 34,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946634752,
+      "encoding": 946634752,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amor_db_w",
+      "mnemonic": "amor_db_w",
+      "opcode_id": 35,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946601984,
+      "encoding": 946601984,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amor_w",
+      "mnemonic": "amor_w",
+      "opcode_id": 36,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946012160,
+      "encoding": 946012160,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amswap_d",
+      "mnemonic": "amswap_d",
+      "opcode_id": 37,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 945848320,
+      "encoding": 945848320,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amswap_db_d",
+      "mnemonic": "amswap_db_d",
+      "opcode_id": 38,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946438144,
+      "encoding": 946438144,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amswap_db_w",
+      "mnemonic": "amswap_db_w",
+      "opcode_id": 39,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946405376,
+      "encoding": 946405376,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amswap_w",
+      "mnemonic": "amswap_w",
+      "opcode_id": 40,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 945815552,
+      "encoding": 945815552,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amxor_d",
+      "mnemonic": "amxor_d",
+      "opcode_id": 41,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946110464,
+      "encoding": 946110464,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amxor_db_d",
+      "mnemonic": "amxor_db_d",
+      "opcode_id": 42,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946700288,
+      "encoding": 946700288,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amxor_db_w",
+      "mnemonic": "amxor_db_w",
+      "opcode_id": 43,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946667520,
+      "encoding": 946667520,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "amxor_w",
+      "mnemonic": "amxor_w",
+      "opcode_id": 44,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946077696,
+      "encoding": 946077696,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "dbar",
+      "mnemonic": "dbar",
+      "opcode_id": 92,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 946995200,
+      "encoding": 946995200,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ibar",
+      "mnemonic": "ibar",
+      "opcode_id": 101,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947027968,
+      "encoding": 947027968,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldgt_b",
+      "mnemonic": "ldgt_b",
+      "opcode_id": 121,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947388416,
+      "encoding": 947388416,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldgt_d",
+      "mnemonic": "ldgt_d",
+      "opcode_id": 122,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947486720,
+      "encoding": 947486720,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldgt_h",
+      "mnemonic": "ldgt_h",
+      "opcode_id": 123,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947421184,
+      "encoding": 947421184,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldgt_w",
+      "mnemonic": "ldgt_w",
+      "opcode_id": 124,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947453952,
+      "encoding": 947453952,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldle_b",
+      "mnemonic": "ldle_b",
+      "opcode_id": 125,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947519488,
+      "encoding": 947519488,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldle_d",
+      "mnemonic": "ldle_d",
+      "opcode_id": 126,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947617792,
+      "encoding": 947617792,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldle_h",
+      "mnemonic": "ldle_h",
+      "opcode_id": 127,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947552256,
+      "encoding": 947552256,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldle_w",
+      "mnemonic": "ldle_w",
+      "opcode_id": 128,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947585024,
+      "encoding": 947585024,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldx_b",
+      "mnemonic": "ldx_b",
+      "opcode_id": 132,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 939524096,
+      "encoding": 939524096,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldx_bu",
+      "mnemonic": "ldx_bu",
+      "opcode_id": 133,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 941621248,
+      "encoding": 941621248,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldx_d",
+      "mnemonic": "ldx_d",
+      "opcode_id": 134,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 940310528,
+      "encoding": 940310528,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldx_h",
+      "mnemonic": "ldx_h",
+      "opcode_id": 135,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 939786240,
+      "encoding": 939786240,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldx_hu",
+      "mnemonic": "ldx_hu",
+      "opcode_id": 136,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 941883392,
+      "encoding": 941883392,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldx_w",
+      "mnemonic": "ldx_w",
+      "opcode_id": 137,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 940048384,
+      "encoding": 940048384,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "ldx_wu",
+      "mnemonic": "ldx_wu",
+      "opcode_id": 138,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 942145536,
+      "encoding": 942145536,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "preldx",
+      "mnemonic": "preldx",
+      "opcode_id": 167,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 942407680,
+      "encoding": 942407680,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stgt_b",
+      "mnemonic": "stgt_b",
+      "opcode_id": 203,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947650560,
+      "encoding": 947650560,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stgt_d",
+      "mnemonic": "stgt_d",
+      "opcode_id": 204,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947748864,
+      "encoding": 947748864,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stgt_h",
+      "mnemonic": "stgt_h",
+      "opcode_id": 205,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947683328,
+      "encoding": 947683328,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stgt_w",
+      "mnemonic": "stgt_w",
+      "opcode_id": 206,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947716096,
+      "encoding": 947716096,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stle_b",
+      "mnemonic": "stle_b",
+      "opcode_id": 207,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947781632,
+      "encoding": 947781632,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stle_d",
+      "mnemonic": "stle_d",
+      "opcode_id": 208,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947879936,
+      "encoding": 947879936,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stle_h",
+      "mnemonic": "stle_h",
+      "opcode_id": 209,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947814400,
+      "encoding": 947814400,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stle_w",
+      "mnemonic": "stle_w",
+      "opcode_id": 210,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 947847168,
+      "encoding": 947847168,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stx_b",
+      "mnemonic": "stx_b",
+      "opcode_id": 213,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 940572672,
+      "encoding": 940572672,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stx_d",
+      "mnemonic": "stx_d",
+      "opcode_id": 214,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 941359104,
+      "encoding": 941359104,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stx_h",
+      "mnemonic": "stx_h",
+      "opcode_id": 215,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 940834816,
+      "encoding": 940834816,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "stx_w",
+      "mnemonic": "stx_w",
+      "opcode_id": 216,
+      "length": 4,
+      "mask": 4294934528,
+      "match": 941096960,
+      "encoding": 941096960,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "lu12i_w",
+      "mnemonic": "lu12i_w",
+      "opcode_id": 141,
+      "length": 4,
+      "mask": 4261412864,
+      "match": 335544320,
+      "encoding": 335544320,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "si20": {
+          "bits": "24:5",
+          "type": "simm20"
+        }
+      },
+      "disasm": "lu12i_w {rd}, {si20}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "lu32i_d",
+      "mnemonic": "lu32i_d",
+      "opcode_id": 142,
+      "length": 4,
+      "mask": 4261412864,
+      "match": 369098752,
+      "encoding": 369098752,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "si20": {
+          "bits": "24:5",
+          "type": "simm20"
+        }
+      },
+      "disasm": "lu32i_d {rd}, {si20}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "pcaddi",
+      "mnemonic": "pcaddi",
+      "opcode_id": 162,
+      "length": 4,
+      "mask": 4261412864,
+      "match": 402653184,
+      "encoding": 402653184,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "pcaddu12i",
+      "mnemonic": "pcaddu12i",
+      "opcode_id": 163,
+      "length": 4,
+      "mask": 4261412864,
+      "match": 469762048,
+      "encoding": 469762048,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "pcaddu18i",
+      "mnemonic": "pcaddu18i",
+      "opcode_id": 164,
+      "length": 4,
+      "mask": 4261412864,
+      "match": 503316480,
+      "encoding": 503316480,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "pcalau12i",
+      "mnemonic": "pcalau12i",
+      "opcode_id": 165,
+      "length": 4,
+      "mask": 4261412864,
+      "match": 436207616,
+      "encoding": 436207616,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "addu16i_d",
+      "mnemonic": "addu16i_d",
+      "opcode_id": 5,
+      "length": 4,
+      "mask": 4227858432,
+      "match": 268435456,
+      "encoding": 268435456,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "b",
+      "mnemonic": "b",
+      "opcode_id": 50,
+      "length": 4,
+      "mask": 4227858432,
+      "match": 1342177280,
+      "encoding": 1342177280,
+      "test_encoding": null,
+      "fields": {
+        "target": {
+          "bits": "25:0",
+          "type": "branch"
+        }
+      },
+      "disasm": "b {target}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "beq",
+      "mnemonic": "beq",
+      "opcode_id": 51,
+      "length": 4,
+      "mask": 4227858432,
+      "match": 1476395008,
+      "encoding": 1476395008,
+      "test_encoding": null,
+      "fields": {
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "target": {
+          "bits": "25:0",
+          "type": "branch"
+        }
+      },
+      "disasm": "beq {rj}, {rd}, {target}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "beqz",
+      "mnemonic": "beqz",
+      "opcode_id": 52,
+      "length": 4,
+      "mask": 4227858432,
+      "match": 1073741824,
+      "encoding": 1073741824,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bge",
+      "mnemonic": "bge",
+      "opcode_id": 53,
+      "length": 4,
+      "mask": 4227858432,
+      "match": 1677721600,
+      "encoding": 1677721600,
+      "test_encoding": null,
+      "fields": {
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "target": {
+          "bits": "25:0",
+          "type": "branch"
+        }
+      },
+      "disasm": "bge {rj}, {rd}, {target}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bgeu",
+      "mnemonic": "bgeu",
+      "opcode_id": 54,
+      "length": 4,
+      "mask": 4227858432,
+      "match": 1811939328,
+      "encoding": 1811939328,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bl",
+      "mnemonic": "bl",
+      "opcode_id": 59,
+      "length": 4,
+      "mask": 4227858432,
+      "match": 1409286144,
+      "encoding": 1409286144,
+      "test_encoding": null,
+      "fields": {
+        "target": {
+          "bits": "25:0",
+          "type": "branch"
+        }
+      },
+      "disasm": "bl {target}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "blt",
+      "mnemonic": "blt",
+      "opcode_id": 60,
+      "length": 4,
+      "mask": 4227858432,
+      "match": 1610612736,
+      "encoding": 1610612736,
+      "test_encoding": null,
+      "fields": {
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "target": {
+          "bits": "25:0",
+          "type": "branch"
+        }
+      },
+      "disasm": "blt {rj}, {rd}, {target}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bltu",
+      "mnemonic": "bltu",
+      "opcode_id": 61,
+      "length": 4,
+      "mask": 4227858432,
+      "match": 1744830464,
+      "encoding": 1744830464,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bne",
+      "mnemonic": "bne",
+      "opcode_id": 62,
+      "length": 4,
+      "mask": 4227858432,
+      "match": 1543503872,
+      "encoding": 1543503872,
+      "test_encoding": null,
+      "fields": {
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "target": {
+          "bits": "25:0",
+          "type": "branch"
+        }
+      },
+      "disasm": "bne {rj}, {rd}, {target}"
+    },
+    {
+      "isa": "loongarch64",
+      "name": "bnez",
+      "mnemonic": "bnez",
+      "opcode_id": 63,
+      "length": 4,
+      "mask": 4227858432,
+      "match": 1140850688,
+      "encoding": 1140850688,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": null
+    },
+    {
+      "isa": "loongarch64",
+      "name": "jirl",
+      "mnemonic": "jirl",
+      "opcode_id": 112,
+      "length": 4,
+      "mask": 4227858432,
+      "match": 1275068416,
+      "encoding": 1275068416,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "4:0",
+          "type": "gpr"
+        },
+        "rj": {
+          "bits": "9:5",
+          "type": "gpr"
+        },
+        "si16s2": {
+          "bits": "25:10",
+          "type": "simm16x4"
+        }
+      },
+      "disasm": "jirl {rd}, {rj}, {si16s2}"
+    }
+  ]
+}

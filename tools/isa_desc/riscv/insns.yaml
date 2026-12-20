@@ -1,0 +1,765 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, jianglijia
+isa: riscv64
+display_name: RISC-V64 base integer subset
+install_dir: bochs-3.1/cpu/riscv/generated
+length_policy:
+  kind: variable
+  units: [2, 4]
+decode:
+  bucket_shift: 0
+  bucket_mask: 127
+  bucket_coverage_mask: 127
+  fallback_bucket: any
+instructions:
+- name: lui
+  mnemonic: lui
+  opcode_id: 1
+  length: 4
+  mask: 0x7f
+  match: 0x37
+  extension: I
+  semantics: riscv_lui
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    imm_u: { bits: "31:12", type: uimm20 }
+  operands: [rd, imm_u]
+  disasm: "lui {rd}, {imm_u}"
+- name: auipc
+  mnemonic: auipc
+  opcode_id: 2
+  length: 4
+  mask: 0x7f
+  match: 0x17
+  extension: I
+  semantics: riscv_auipc
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    imm_u: { bits: "31:12", type: uimm20 }
+  operands: [rd, imm_u]
+  disasm: "auipc {rd}, {imm_u}"
+- name: jal
+  mnemonic: jal
+  opcode_id: 3
+  length: 4
+  mask: 0x7f
+  match: 0x6f
+  extension: I
+  semantics: riscv_jal
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    target: { bits: "31:12", type: branch20 }
+  operands: [rd, target]
+  disasm: "jal {rd}, {target}"
+- name: jalr
+  mnemonic: jalr
+  opcode_id: 4
+  length: 4
+  mask: 0x707f
+  match: 0x67
+  extension: I
+  semantics: riscv_jalr
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, rs1, imm_i]
+  disasm: "jalr {rd}, {imm_i}({rs1})"
+- name: beq
+  mnemonic: beq
+  opcode_id: 5
+  length: 4
+  mask: 0x707f
+  match: 0x63
+  extension: I
+  semantics: riscv_beq
+  fields:
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+    target: { bits: "31:25,11:7", type: branch12 }
+  operands: [rs1, rs2, target]
+  disasm: "beq {rs1}, {rs2}, {target}"
+- name: bne
+  mnemonic: bne
+  opcode_id: 6
+  length: 4
+  mask: 0x707f
+  match: 0x1063
+  extension: I
+  semantics: riscv_bne
+  fields:
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+    target: { bits: "31:25,11:7", type: branch12 }
+  operands: [rs1, rs2, target]
+  disasm: "bne {rs1}, {rs2}, {target}"
+- name: blt
+  mnemonic: blt
+  opcode_id: 7
+  length: 4
+  mask: 0x707f
+  match: 0x4063
+  extension: I
+  semantics: riscv_blt
+  fields:
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+    target: { bits: "31:25,11:7", type: branch12 }
+  operands: [rs1, rs2, target]
+  disasm: "blt {rs1}, {rs2}, {target}"
+- name: bge
+  mnemonic: bge
+  opcode_id: 8
+  length: 4
+  mask: 0x707f
+  match: 0x5063
+  extension: I
+  semantics: riscv_bge
+  fields:
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+    target: { bits: "31:25,11:7", type: branch12 }
+  operands: [rs1, rs2, target]
+  disasm: "bge {rs1}, {rs2}, {target}"
+- name: bltu
+  mnemonic: bltu
+  opcode_id: 9
+  length: 4
+  mask: 0x707f
+  match: 0x6063
+  extension: I
+  semantics: riscv_bltu
+  fields:
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+    target: { bits: "31:25,11:7", type: branch12 }
+  operands: [rs1, rs2, target]
+  disasm: "bltu {rs1}, {rs2}, {target}"
+- name: bgeu
+  mnemonic: bgeu
+  opcode_id: 10
+  length: 4
+  mask: 0x707f
+  match: 0x7063
+  extension: I
+  semantics: riscv_bgeu
+  fields:
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+    target: { bits: "31:25,11:7", type: branch12 }
+  operands: [rs1, rs2, target]
+  disasm: "bgeu {rs1}, {rs2}, {target}"
+- name: lb
+  mnemonic: lb
+  opcode_id: 11
+  length: 4
+  mask: 0x707f
+  match: 0x03
+  extension: I
+  semantics: riscv_lb
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, imm_i, rs1]
+  disasm: "lb {rd}, {imm_i}({rs1})"
+- name: lh
+  mnemonic: lh
+  opcode_id: 12
+  length: 4
+  mask: 0x707f
+  match: 0x1003
+  extension: I
+  semantics: riscv_lh
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, imm_i, rs1]
+  disasm: "lh {rd}, {imm_i}({rs1})"
+- name: lw
+  mnemonic: lw
+  opcode_id: 13
+  length: 4
+  mask: 0x707f
+  match: 0x2003
+  extension: I
+  semantics: riscv_lw
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, imm_i, rs1]
+  disasm: "lw {rd}, {imm_i}({rs1})"
+- name: ld
+  mnemonic: ld
+  opcode_id: 14
+  length: 4
+  mask: 0x707f
+  match: 0x3003
+  extension: I
+  semantics: riscv_ld
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, imm_i, rs1]
+  disasm: "ld {rd}, {imm_i}({rs1})"
+- name: lbu
+  mnemonic: lbu
+  opcode_id: 15
+  length: 4
+  mask: 0x707f
+  match: 0x4003
+  extension: I
+  semantics: riscv_lbu
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, imm_i, rs1]
+  disasm: "lbu {rd}, {imm_i}({rs1})"
+- name: lhu
+  mnemonic: lhu
+  opcode_id: 16
+  length: 4
+  mask: 0x707f
+  match: 0x5003
+  extension: I
+  semantics: riscv_lhu
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, imm_i, rs1]
+  disasm: "lhu {rd}, {imm_i}({rs1})"
+- name: lwu
+  mnemonic: lwu
+  opcode_id: 17
+  length: 4
+  mask: 0x707f
+  match: 0x6003
+  extension: I
+  semantics: riscv_lwu
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, imm_i, rs1]
+  disasm: "lwu {rd}, {imm_i}({rs1})"
+- name: sb
+  mnemonic: sb
+  opcode_id: 18
+  length: 4
+  mask: 0x707f
+  match: 0x23
+  extension: I
+  semantics: riscv_sb
+  fields:
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+    imm_s: { bits: "31:25,11:7", type: simm12 }
+  operands: [rs2, imm_s, rs1]
+  disasm: "sb {rs2}, {imm_s}({rs1})"
+- name: sh
+  mnemonic: sh
+  opcode_id: 19
+  length: 4
+  mask: 0x707f
+  match: 0x1023
+  extension: I
+  semantics: riscv_sh
+  fields:
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+    imm_s: { bits: "31:25,11:7", type: simm12 }
+  operands: [rs2, imm_s, rs1]
+  disasm: "sh {rs2}, {imm_s}({rs1})"
+- name: sw
+  mnemonic: sw
+  opcode_id: 20
+  length: 4
+  mask: 0x707f
+  match: 0x2023
+  extension: I
+  semantics: riscv_sw
+  fields:
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+    imm_s: { bits: "31:25,11:7", type: simm12 }
+  operands: [rs2, imm_s, rs1]
+  disasm: "sw {rs2}, {imm_s}({rs1})"
+- name: sd
+  mnemonic: sd
+  opcode_id: 21
+  length: 4
+  mask: 0x707f
+  match: 0x3023
+  extension: I
+  semantics: riscv_sd
+  fields:
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+    imm_s: { bits: "31:25,11:7", type: simm12 }
+  operands: [rs2, imm_s, rs1]
+  disasm: "sd {rs2}, {imm_s}({rs1})"
+- name: addi
+  mnemonic: addi
+  opcode_id: 22
+  length: 4
+  mask: 0x707f
+  match: 0x13
+  extension: I
+  semantics: riscv_addi
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, rs1, imm_i]
+  disasm: "addi {rd}, {rs1}, {imm_i}"
+- name: slti
+  mnemonic: slti
+  opcode_id: 23
+  length: 4
+  mask: 0x707f
+  match: 0x2013
+  extension: I
+  semantics: riscv_slti
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, rs1, imm_i]
+  disasm: "slti {rd}, {rs1}, {imm_i}"
+- name: sltiu
+  mnemonic: sltiu
+  opcode_id: 24
+  length: 4
+  mask: 0x707f
+  match: 0x3013
+  extension: I
+  semantics: riscv_sltiu
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, rs1, imm_i]
+  disasm: "sltiu {rd}, {rs1}, {imm_i}"
+- name: xori
+  mnemonic: xori
+  opcode_id: 25
+  length: 4
+  mask: 0x707f
+  match: 0x4013
+  extension: I
+  semantics: riscv_xori
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, rs1, imm_i]
+  disasm: "xori {rd}, {rs1}, {imm_i}"
+- name: ori
+  mnemonic: ori
+  opcode_id: 26
+  length: 4
+  mask: 0x707f
+  match: 0x6013
+  extension: I
+  semantics: riscv_ori
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, rs1, imm_i]
+  disasm: "ori {rd}, {rs1}, {imm_i}"
+- name: andi
+  mnemonic: andi
+  opcode_id: 27
+  length: 4
+  mask: 0x707f
+  match: 0x7013
+  extension: I
+  semantics: riscv_andi
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    imm_i: { bits: "31:20", type: simm12 }
+  operands: [rd, rs1, imm_i]
+  disasm: "andi {rd}, {rs1}, {imm_i}"
+- name: slli
+  mnemonic: slli
+  opcode_id: 28
+  length: 4
+  mask: 0xfc00707f
+  match: 0x1013
+  extension: I
+  semantics: riscv_slli
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    shamt: { bits: "25:20", type: uimm6 }
+  operands: [rd, rs1, shamt]
+  disasm: "slli {rd}, {rs1}, {shamt}"
+- name: srli
+  mnemonic: srli
+  opcode_id: 29
+  length: 4
+  mask: 0xfc00707f
+  match: 0x5013
+  extension: I
+  semantics: riscv_srli
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    shamt: { bits: "25:20", type: uimm6 }
+  operands: [rd, rs1, shamt]
+  disasm: "srli {rd}, {rs1}, {shamt}"
+- name: srai
+  mnemonic: srai
+  opcode_id: 30
+  length: 4
+  mask: 0xfc00707f
+  match: 0x40005013
+  extension: I
+  semantics: riscv_srai
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    shamt: { bits: "25:20", type: uimm6 }
+  operands: [rd, rs1, shamt]
+  disasm: "srai {rd}, {rs1}, {shamt}"
+- name: add
+  mnemonic: add
+  opcode_id: 31
+  length: 4
+  mask: 0xfe00707f
+  match: 0x33
+  extension: I
+  semantics: riscv_add
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "add {rd}, {rs1}, {rs2}"
+- name: sub
+  mnemonic: sub
+  opcode_id: 32
+  length: 4
+  mask: 0xfe00707f
+  match: 0x40000033
+  extension: I
+  semantics: riscv_sub
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "sub {rd}, {rs1}, {rs2}"
+- name: sll
+  mnemonic: sll
+  opcode_id: 33
+  length: 4
+  mask: 0xfe00707f
+  match: 0x1033
+  extension: I
+  semantics: riscv_sll
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "sll {rd}, {rs1}, {rs2}"
+- name: slt
+  mnemonic: slt
+  opcode_id: 34
+  length: 4
+  mask: 0xfe00707f
+  match: 0x2033
+  extension: I
+  semantics: riscv_slt
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "slt {rd}, {rs1}, {rs2}"
+- name: sltu
+  mnemonic: sltu
+  opcode_id: 35
+  length: 4
+  mask: 0xfe00707f
+  match: 0x3033
+  extension: I
+  semantics: riscv_sltu
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "sltu {rd}, {rs1}, {rs2}"
+- name: xor
+  mnemonic: xor
+  opcode_id: 36
+  length: 4
+  mask: 0xfe00707f
+  match: 0x4033
+  extension: I
+  semantics: riscv_xor
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "xor {rd}, {rs1}, {rs2}"
+- name: srl
+  mnemonic: srl
+  opcode_id: 37
+  length: 4
+  mask: 0xfe00707f
+  match: 0x5033
+  extension: I
+  semantics: riscv_srl
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "srl {rd}, {rs1}, {rs2}"
+- name: sra
+  mnemonic: sra
+  opcode_id: 38
+  length: 4
+  mask: 0xfe00707f
+  match: 0x40005033
+  extension: I
+  semantics: riscv_sra
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "sra {rd}, {rs1}, {rs2}"
+- name: or
+  mnemonic: or
+  opcode_id: 39
+  length: 4
+  mask: 0xfe00707f
+  match: 0x6033
+  extension: I
+  semantics: riscv_or
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "or {rd}, {rs1}, {rs2}"
+- name: and
+  mnemonic: and
+  opcode_id: 40
+  length: 4
+  mask: 0xfe00707f
+  match: 0x7033
+  extension: I
+  semantics: riscv_and
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "and {rd}, {rs1}, {rs2}"
+- name: mul
+  mnemonic: mul
+  opcode_id: 41
+  length: 4
+  mask: 0xfe00707f
+  match: 0x02000033
+  extension: M
+  semantics: riscv_mul
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "mul {rd}, {rs1}, {rs2}"
+- name: div
+  mnemonic: div
+  opcode_id: 42
+  length: 4
+  mask: 0xfe00707f
+  match: 0x02004033
+  extension: M
+  semantics: riscv_div
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "div {rd}, {rs1}, {rs2}"
+- name: rem
+  mnemonic: rem
+  opcode_id: 43
+  length: 4
+  mask: 0xfe00707f
+  match: 0x02006033
+  extension: M
+  semantics: riscv_rem
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    rs1: { bits: "19:15", type: gpr }
+    rs2: { bits: "24:20", type: gpr }
+  operands: [rd, rs1, rs2]
+  disasm: "rem {rd}, {rs1}, {rs2}"
+- name: fence
+  mnemonic: fence
+  opcode_id: 44
+  length: 4
+  mask: 0x707f
+  match: 0x0f
+  extension: I
+  semantics: riscv_fence
+  fields:
+    pred: { bits: "27:24", type: uimm4 }
+    succ: { bits: "23:20", type: uimm4 }
+  operands: [pred, succ]
+  disasm: "fence {pred}, {succ}"
+- name: ecall
+  mnemonic: ecall
+  opcode_id: 45
+  length: 4
+  mask: 0xffffffff
+  match: 0x00000073
+  extension: I
+  semantics: riscv_ecall
+  fields: {}
+  operands: []
+  disasm: "ecall"
+- name: ebreak
+  mnemonic: ebreak
+  opcode_id: 46
+  length: 4
+  mask: 0xffffffff
+  match: 0x00100073
+  extension: I
+  semantics: riscv_ebreak
+  fields: {}
+  operands: []
+  disasm: "ebreak"
+- name: mret
+  mnemonic: mret
+  opcode_id: 47
+  length: 4
+  mask: 0xffffffff
+  match: 0x30200073
+  extension: I
+  semantics: riscv_mret
+  fields: {}
+  operands: []
+  disasm: "mret"
+- name: sret
+  mnemonic: sret
+  opcode_id: 48
+  length: 4
+  mask: 0xffffffff
+  match: 0x10200073
+  extension: I
+  semantics: riscv_sret
+  fields: {}
+  operands: []
+  disasm: "sret"
+- name: wfi
+  mnemonic: wfi
+  opcode_id: 49
+  length: 4
+  mask: 0xffffffff
+  match: 0x10500073
+  extension: I
+  semantics: riscv_wfi
+  fields: {}
+  operands: []
+  disasm: "wfi"
+- name: csrrw
+  mnemonic: csrrw
+  opcode_id: 50
+  length: 4
+  mask: 0x707f
+  match: 0x1073
+  extension: Zicsr
+  semantics: riscv_csrrw
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    csr: { bits: "31:20", type: csr }
+    rs1: { bits: "19:15", type: gpr }
+  operands: [rd, csr, rs1]
+  disasm: "csrrw {rd}, {csr}, {rs1}"
+- name: csrrs
+  mnemonic: csrrs
+  opcode_id: 51
+  length: 4
+  mask: 0x707f
+  match: 0x2073
+  extension: Zicsr
+  semantics: riscv_csrrs
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    csr: { bits: "31:20", type: csr }
+    rs1: { bits: "19:15", type: gpr }
+  operands: [rd, csr, rs1]
+  disasm: "csrrs {rd}, {csr}, {rs1}"
+- name: csrrc
+  mnemonic: csrrc
+  opcode_id: 52
+  length: 4
+  mask: 0x707f
+  match: 0x3073
+  extension: Zicsr
+  semantics: riscv_csrrc
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    csr: { bits: "31:20", type: csr }
+    rs1: { bits: "19:15", type: gpr }
+  operands: [rd, csr, rs1]
+  disasm: "csrrc {rd}, {csr}, {rs1}"
+- name: csrrwi
+  mnemonic: csrrwi
+  opcode_id: 53
+  length: 4
+  mask: 0x707f
+  match: 0x5073
+  extension: Zicsr
+  semantics: riscv_csrrwi
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    csr: { bits: "31:20", type: csr }
+    zimm: { bits: "19:15", type: uimm5 }
+  operands: [rd, csr, zimm]
+  disasm: "csrrwi {rd}, {csr}, {zimm}"
+- name: csrrsi
+  mnemonic: csrrsi
+  opcode_id: 54
+  length: 4
+  mask: 0x707f
+  match: 0x6073
+  extension: Zicsr
+  semantics: riscv_csrrsi
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    csr: { bits: "31:20", type: csr }
+    zimm: { bits: "19:15", type: uimm5 }
+  operands: [rd, csr, zimm]
+  disasm: "csrrsi {rd}, {csr}, {zimm}"
+- name: csrrci
+  mnemonic: csrrci
+  opcode_id: 55
+  length: 4
+  mask: 0x707f
+  match: 0x7073
+  extension: Zicsr
+  semantics: riscv_csrrci
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    csr: { bits: "31:20", type: csr }
+    zimm: { bits: "19:15", type: uimm5 }
+  operands: [rd, csr, zimm]
+  disasm: "csrrci {rd}, {csr}, {zimm}"

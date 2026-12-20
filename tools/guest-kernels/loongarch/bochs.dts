@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026, jianglijia
+/*
+ * Device tree for the Bochs LoongArch64 virt_loong_linux machine.
+ *
+ * The kernel image is loaded directly as an ELF, so this DTB is compiled into
+ * the vmlinux (CONFIG_BUILTIN_DTB, CONFIG_BUILTIN_DTB_NAME="bochs").  RAM is
+ * the low 256 MB window at 0x0 and the 16550 UART sits at 0x1fe001e0 with
+ * its interrupt wired to CPU interrupt line 2.
+ */
+/dts-v1/;
+
+/ {
+	compatible = "bochs,virt_loong_linux";
+	model = "Bochs LoongArch64 virt_loong_linux";
+	#address-cells = <2>;
+	#size-cells = <2>;
+
+	aliases {
+		serial0 = &uart0;
+	};
+
+	chosen {
+		bootargs = "console=ttyS0,115200 earlycon=uart8250,mmio,0x1fe001e0 rdinit=/init ignore_loglevel";
+		stdout-path = "serial0:115200n8";
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x0 0x00000000 0x0 0x10000000>;
+	};
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu0: cpu@0 {
+			compatible = "loongarch,Loongson-3A5000";
+			device_type = "cpu";
+			reg = <0x0>;
+		};
+	};
+
+	cpuic: interrupt-controller {
+		compatible = "loongson,cpu-interrupt-controller";
+		#interrupt-cells = <1>;
+		interrupt-controller;
+	};
+
+	uart0: serial@1fe001e0 {
+		compatible = "ns16550a";
+		reg = <0x0 0x1fe001e0 0x0 0x100>;
+		reg-shift = <0>;
+		reg-io-width = <1>;
+		clock-frequency = <100000000>;
+		interrupt-parent = <&cpuic>;
+		interrupts = <2>;
+		status = "okay";
+	};
+};

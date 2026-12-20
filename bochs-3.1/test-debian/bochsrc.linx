@@ -1,0 +1,15 @@
+#=========================================================================
+# Bochs LinxISA: LX32 scalar subset bring-up (virt_linx machine)
+#=========================================================================
+megs: 128
+
+arch: linxisa
+machine: virt_linx
+
+display_library: win32
+
+log: logs/bochsout-linx.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

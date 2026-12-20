@@ -1,0 +1,20 @@
+#=========================================================================
+# Bochs LinxISA: official LinxISA Linux + login-enabled initramfs (GUI)
+#=========================================================================
+megs: 512
+
+arch: linxisa
+machine: virt_linx
+
+firmware: file="boot.fs/linx-boot/linx-vmlinux.elf", format=elf
+initrd: file="boot.fs/linx-boot/linx-initramfs-login.cpio", address=0xE00000
+
+bootargs: "lpj=1000000 loglevel=8 console=ttyS0 panic=-1"
+
+display_library: win32
+
+log: logs/bochsout-linx-login.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

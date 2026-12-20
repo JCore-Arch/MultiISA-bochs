@@ -1,0 +1,1354 @@
+{
+  "isa": "riscv64",
+  "tests": [
+    {
+      "isa": "riscv64",
+      "name": "lui",
+      "mnemonic": "lui",
+      "opcode_id": 1,
+      "length": 4,
+      "mask": 127,
+      "match": 55,
+      "encoding": 55,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "imm_u": {
+          "bits": "31:12",
+          "type": "uimm20"
+        }
+      },
+      "disasm": "lui {rd}, {imm_u}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "auipc",
+      "mnemonic": "auipc",
+      "opcode_id": 2,
+      "length": 4,
+      "mask": 127,
+      "match": 23,
+      "encoding": 23,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "imm_u": {
+          "bits": "31:12",
+          "type": "uimm20"
+        }
+      },
+      "disasm": "auipc {rd}, {imm_u}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "jal",
+      "mnemonic": "jal",
+      "opcode_id": 3,
+      "length": 4,
+      "mask": 127,
+      "match": 111,
+      "encoding": 111,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "target": {
+          "bits": "31:12",
+          "type": "branch20"
+        }
+      },
+      "disasm": "jal {rd}, {target}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "jalr",
+      "mnemonic": "jalr",
+      "opcode_id": 4,
+      "length": 4,
+      "mask": 28799,
+      "match": 103,
+      "encoding": 103,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "jalr {rd}, {imm_i}({rs1})"
+    },
+    {
+      "isa": "riscv64",
+      "name": "beq",
+      "mnemonic": "beq",
+      "opcode_id": 5,
+      "length": 4,
+      "mask": 28799,
+      "match": 99,
+      "encoding": 99,
+      "test_encoding": null,
+      "fields": {
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        },
+        "target": {
+          "bits": "31:25,11:7",
+          "type": "branch12"
+        }
+      },
+      "disasm": "beq {rs1}, {rs2}, {target}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "bne",
+      "mnemonic": "bne",
+      "opcode_id": 6,
+      "length": 4,
+      "mask": 28799,
+      "match": 4195,
+      "encoding": 4195,
+      "test_encoding": null,
+      "fields": {
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        },
+        "target": {
+          "bits": "31:25,11:7",
+          "type": "branch12"
+        }
+      },
+      "disasm": "bne {rs1}, {rs2}, {target}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "blt",
+      "mnemonic": "blt",
+      "opcode_id": 7,
+      "length": 4,
+      "mask": 28799,
+      "match": 16483,
+      "encoding": 16483,
+      "test_encoding": null,
+      "fields": {
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        },
+        "target": {
+          "bits": "31:25,11:7",
+          "type": "branch12"
+        }
+      },
+      "disasm": "blt {rs1}, {rs2}, {target}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "bge",
+      "mnemonic": "bge",
+      "opcode_id": 8,
+      "length": 4,
+      "mask": 28799,
+      "match": 20579,
+      "encoding": 20579,
+      "test_encoding": null,
+      "fields": {
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        },
+        "target": {
+          "bits": "31:25,11:7",
+          "type": "branch12"
+        }
+      },
+      "disasm": "bge {rs1}, {rs2}, {target}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "bltu",
+      "mnemonic": "bltu",
+      "opcode_id": 9,
+      "length": 4,
+      "mask": 28799,
+      "match": 24675,
+      "encoding": 24675,
+      "test_encoding": null,
+      "fields": {
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        },
+        "target": {
+          "bits": "31:25,11:7",
+          "type": "branch12"
+        }
+      },
+      "disasm": "bltu {rs1}, {rs2}, {target}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "bgeu",
+      "mnemonic": "bgeu",
+      "opcode_id": 10,
+      "length": 4,
+      "mask": 28799,
+      "match": 28771,
+      "encoding": 28771,
+      "test_encoding": null,
+      "fields": {
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        },
+        "target": {
+          "bits": "31:25,11:7",
+          "type": "branch12"
+        }
+      },
+      "disasm": "bgeu {rs1}, {rs2}, {target}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "lb",
+      "mnemonic": "lb",
+      "opcode_id": 11,
+      "length": 4,
+      "mask": 28799,
+      "match": 3,
+      "encoding": 3,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "lb {rd}, {imm_i}({rs1})"
+    },
+    {
+      "isa": "riscv64",
+      "name": "lh",
+      "mnemonic": "lh",
+      "opcode_id": 12,
+      "length": 4,
+      "mask": 28799,
+      "match": 4099,
+      "encoding": 4099,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "lh {rd}, {imm_i}({rs1})"
+    },
+    {
+      "isa": "riscv64",
+      "name": "lw",
+      "mnemonic": "lw",
+      "opcode_id": 13,
+      "length": 4,
+      "mask": 28799,
+      "match": 8195,
+      "encoding": 8195,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "lw {rd}, {imm_i}({rs1})"
+    },
+    {
+      "isa": "riscv64",
+      "name": "ld",
+      "mnemonic": "ld",
+      "opcode_id": 14,
+      "length": 4,
+      "mask": 28799,
+      "match": 12291,
+      "encoding": 12291,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "ld {rd}, {imm_i}({rs1})"
+    },
+    {
+      "isa": "riscv64",
+      "name": "lbu",
+      "mnemonic": "lbu",
+      "opcode_id": 15,
+      "length": 4,
+      "mask": 28799,
+      "match": 16387,
+      "encoding": 16387,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "lbu {rd}, {imm_i}({rs1})"
+    },
+    {
+      "isa": "riscv64",
+      "name": "lhu",
+      "mnemonic": "lhu",
+      "opcode_id": 16,
+      "length": 4,
+      "mask": 28799,
+      "match": 20483,
+      "encoding": 20483,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "lhu {rd}, {imm_i}({rs1})"
+    },
+    {
+      "isa": "riscv64",
+      "name": "lwu",
+      "mnemonic": "lwu",
+      "opcode_id": 17,
+      "length": 4,
+      "mask": 28799,
+      "match": 24579,
+      "encoding": 24579,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "lwu {rd}, {imm_i}({rs1})"
+    },
+    {
+      "isa": "riscv64",
+      "name": "sb",
+      "mnemonic": "sb",
+      "opcode_id": 18,
+      "length": 4,
+      "mask": 28799,
+      "match": 35,
+      "encoding": 35,
+      "test_encoding": null,
+      "fields": {
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        },
+        "imm_s": {
+          "bits": "31:25,11:7",
+          "type": "simm12"
+        }
+      },
+      "disasm": "sb {rs2}, {imm_s}({rs1})"
+    },
+    {
+      "isa": "riscv64",
+      "name": "sh",
+      "mnemonic": "sh",
+      "opcode_id": 19,
+      "length": 4,
+      "mask": 28799,
+      "match": 4131,
+      "encoding": 4131,
+      "test_encoding": null,
+      "fields": {
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        },
+        "imm_s": {
+          "bits": "31:25,11:7",
+          "type": "simm12"
+        }
+      },
+      "disasm": "sh {rs2}, {imm_s}({rs1})"
+    },
+    {
+      "isa": "riscv64",
+      "name": "sw",
+      "mnemonic": "sw",
+      "opcode_id": 20,
+      "length": 4,
+      "mask": 28799,
+      "match": 8227,
+      "encoding": 8227,
+      "test_encoding": null,
+      "fields": {
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        },
+        "imm_s": {
+          "bits": "31:25,11:7",
+          "type": "simm12"
+        }
+      },
+      "disasm": "sw {rs2}, {imm_s}({rs1})"
+    },
+    {
+      "isa": "riscv64",
+      "name": "sd",
+      "mnemonic": "sd",
+      "opcode_id": 21,
+      "length": 4,
+      "mask": 28799,
+      "match": 12323,
+      "encoding": 12323,
+      "test_encoding": null,
+      "fields": {
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        },
+        "imm_s": {
+          "bits": "31:25,11:7",
+          "type": "simm12"
+        }
+      },
+      "disasm": "sd {rs2}, {imm_s}({rs1})"
+    },
+    {
+      "isa": "riscv64",
+      "name": "addi",
+      "mnemonic": "addi",
+      "opcode_id": 22,
+      "length": 4,
+      "mask": 28799,
+      "match": 19,
+      "encoding": 19,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "addi {rd}, {rs1}, {imm_i}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "slti",
+      "mnemonic": "slti",
+      "opcode_id": 23,
+      "length": 4,
+      "mask": 28799,
+      "match": 8211,
+      "encoding": 8211,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "slti {rd}, {rs1}, {imm_i}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "sltiu",
+      "mnemonic": "sltiu",
+      "opcode_id": 24,
+      "length": 4,
+      "mask": 28799,
+      "match": 12307,
+      "encoding": 12307,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "sltiu {rd}, {rs1}, {imm_i}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "xori",
+      "mnemonic": "xori",
+      "opcode_id": 25,
+      "length": 4,
+      "mask": 28799,
+      "match": 16403,
+      "encoding": 16403,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "xori {rd}, {rs1}, {imm_i}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "ori",
+      "mnemonic": "ori",
+      "opcode_id": 26,
+      "length": 4,
+      "mask": 28799,
+      "match": 24595,
+      "encoding": 24595,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "ori {rd}, {rs1}, {imm_i}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "andi",
+      "mnemonic": "andi",
+      "opcode_id": 27,
+      "length": 4,
+      "mask": 28799,
+      "match": 28691,
+      "encoding": 28691,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "imm_i": {
+          "bits": "31:20",
+          "type": "simm12"
+        }
+      },
+      "disasm": "andi {rd}, {rs1}, {imm_i}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "slli",
+      "mnemonic": "slli",
+      "opcode_id": 28,
+      "length": 4,
+      "mask": 4227887231,
+      "match": 4115,
+      "encoding": 4115,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "shamt": {
+          "bits": "25:20",
+          "type": "uimm6"
+        }
+      },
+      "disasm": "slli {rd}, {rs1}, {shamt}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "srli",
+      "mnemonic": "srli",
+      "opcode_id": 29,
+      "length": 4,
+      "mask": 4227887231,
+      "match": 20499,
+      "encoding": 20499,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "shamt": {
+          "bits": "25:20",
+          "type": "uimm6"
+        }
+      },
+      "disasm": "srli {rd}, {rs1}, {shamt}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "srai",
+      "mnemonic": "srai",
+      "opcode_id": 30,
+      "length": 4,
+      "mask": 4227887231,
+      "match": 1073762323,
+      "encoding": 1073762323,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "shamt": {
+          "bits": "25:20",
+          "type": "uimm6"
+        }
+      },
+      "disasm": "srai {rd}, {rs1}, {shamt}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "add",
+      "mnemonic": "add",
+      "opcode_id": 31,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 51,
+      "encoding": 51,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "add {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "sub",
+      "mnemonic": "sub",
+      "opcode_id": 32,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 1073741875,
+      "encoding": 1073741875,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "sub {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "sll",
+      "mnemonic": "sll",
+      "opcode_id": 33,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 4147,
+      "encoding": 4147,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "sll {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "slt",
+      "mnemonic": "slt",
+      "opcode_id": 34,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 8243,
+      "encoding": 8243,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "slt {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "sltu",
+      "mnemonic": "sltu",
+      "opcode_id": 35,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 12339,
+      "encoding": 12339,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "sltu {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "xor",
+      "mnemonic": "xor",
+      "opcode_id": 36,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 16435,
+      "encoding": 16435,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "xor {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "srl",
+      "mnemonic": "srl",
+      "opcode_id": 37,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 20531,
+      "encoding": 20531,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "srl {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "sra",
+      "mnemonic": "sra",
+      "opcode_id": 38,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 1073762355,
+      "encoding": 1073762355,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "sra {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "or",
+      "mnemonic": "or",
+      "opcode_id": 39,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 24627,
+      "encoding": 24627,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "or {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "and",
+      "mnemonic": "and",
+      "opcode_id": 40,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 28723,
+      "encoding": 28723,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "and {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "mul",
+      "mnemonic": "mul",
+      "opcode_id": 41,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 33554483,
+      "encoding": 33554483,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "mul {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "div",
+      "mnemonic": "div",
+      "opcode_id": 42,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 33570867,
+      "encoding": 33570867,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "div {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "rem",
+      "mnemonic": "rem",
+      "opcode_id": 43,
+      "length": 4,
+      "mask": 4261441663,
+      "match": 33579059,
+      "encoding": 33579059,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        },
+        "rs2": {
+          "bits": "24:20",
+          "type": "gpr"
+        }
+      },
+      "disasm": "rem {rd}, {rs1}, {rs2}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "fence",
+      "mnemonic": "fence",
+      "opcode_id": 44,
+      "length": 4,
+      "mask": 28799,
+      "match": 15,
+      "encoding": 15,
+      "test_encoding": null,
+      "fields": {
+        "pred": {
+          "bits": "27:24",
+          "type": "uimm4"
+        },
+        "succ": {
+          "bits": "23:20",
+          "type": "uimm4"
+        }
+      },
+      "disasm": "fence {pred}, {succ}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "ecall",
+      "mnemonic": "ecall",
+      "opcode_id": 45,
+      "length": 4,
+      "mask": 4294967295,
+      "match": 115,
+      "encoding": 115,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": "ecall"
+    },
+    {
+      "isa": "riscv64",
+      "name": "ebreak",
+      "mnemonic": "ebreak",
+      "opcode_id": 46,
+      "length": 4,
+      "mask": 4294967295,
+      "match": 1048691,
+      "encoding": 1048691,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": "ebreak"
+    },
+    {
+      "isa": "riscv64",
+      "name": "mret",
+      "mnemonic": "mret",
+      "opcode_id": 47,
+      "length": 4,
+      "mask": 4294967295,
+      "match": 807403635,
+      "encoding": 807403635,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": "mret"
+    },
+    {
+      "isa": "riscv64",
+      "name": "sret",
+      "mnemonic": "sret",
+      "opcode_id": 48,
+      "length": 4,
+      "mask": 4294967295,
+      "match": 270532723,
+      "encoding": 270532723,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": "sret"
+    },
+    {
+      "isa": "riscv64",
+      "name": "wfi",
+      "mnemonic": "wfi",
+      "opcode_id": 49,
+      "length": 4,
+      "mask": 4294967295,
+      "match": 273678451,
+      "encoding": 273678451,
+      "test_encoding": null,
+      "fields": {},
+      "disasm": "wfi"
+    },
+    {
+      "isa": "riscv64",
+      "name": "csrrw",
+      "mnemonic": "csrrw",
+      "opcode_id": 50,
+      "length": 4,
+      "mask": 28799,
+      "match": 4211,
+      "encoding": 4211,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "csr": {
+          "bits": "31:20",
+          "type": "csr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        }
+      },
+      "disasm": "csrrw {rd}, {csr}, {rs1}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "csrrs",
+      "mnemonic": "csrrs",
+      "opcode_id": 51,
+      "length": 4,
+      "mask": 28799,
+      "match": 8307,
+      "encoding": 8307,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "csr": {
+          "bits": "31:20",
+          "type": "csr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        }
+      },
+      "disasm": "csrrs {rd}, {csr}, {rs1}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "csrrc",
+      "mnemonic": "csrrc",
+      "opcode_id": 52,
+      "length": 4,
+      "mask": 28799,
+      "match": 12403,
+      "encoding": 12403,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "csr": {
+          "bits": "31:20",
+          "type": "csr"
+        },
+        "rs1": {
+          "bits": "19:15",
+          "type": "gpr"
+        }
+      },
+      "disasm": "csrrc {rd}, {csr}, {rs1}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "csrrwi",
+      "mnemonic": "csrrwi",
+      "opcode_id": 53,
+      "length": 4,
+      "mask": 28799,
+      "match": 20595,
+      "encoding": 20595,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "csr": {
+          "bits": "31:20",
+          "type": "csr"
+        },
+        "zimm": {
+          "bits": "19:15",
+          "type": "uimm5"
+        }
+      },
+      "disasm": "csrrwi {rd}, {csr}, {zimm}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "csrrsi",
+      "mnemonic": "csrrsi",
+      "opcode_id": 54,
+      "length": 4,
+      "mask": 28799,
+      "match": 24691,
+      "encoding": 24691,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "csr": {
+          "bits": "31:20",
+          "type": "csr"
+        },
+        "zimm": {
+          "bits": "19:15",
+          "type": "uimm5"
+        }
+      },
+      "disasm": "csrrsi {rd}, {csr}, {zimm}"
+    },
+    {
+      "isa": "riscv64",
+      "name": "csrrci",
+      "mnemonic": "csrrci",
+      "opcode_id": 55,
+      "length": 4,
+      "mask": 28799,
+      "match": 28787,
+      "encoding": 28787,
+      "test_encoding": null,
+      "fields": {
+        "rd": {
+          "bits": "11:7",
+          "type": "gpr"
+        },
+        "csr": {
+          "bits": "31:20",
+          "type": "csr"
+        },
+        "zimm": {
+          "bits": "19:15",
+          "type": "uimm5"
+        }
+      },
+      "disasm": "csrrci {rd}, {csr}, {zimm}"
+    }
+  ]
+}

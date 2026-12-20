@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use MultiISA-bochs in research or educational work, please cite it as below."
+title: "MultiISA-bochs"
+version: "0.7.0"
+type: software
+license: "LGPL-2.1-only AND BSD-3-Clause"
+authors:
+  - family-names: "Jiang"
+    given-names: "Lijia"
+    alias: "jianglijia"
+    email: "lijiajiang321@gmail.com"
+repository-code: "https://github.com/JCore-Arch/MultiISA-bochs"
+keywords:
+  - bochs
+  - emulator
+  - multi-isa
+  - x86-64
+  - arm64
+  - riscv64
+  - loongarch64
+  - linxisa

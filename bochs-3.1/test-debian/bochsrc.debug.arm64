@@ -1,0 +1,16 @@
+#=========================================================================
+# Bochs ARM64 VS2022 debug config (debug_arm64 launcher)
+# Built-in virt_arm self-test; F5 uses this file with -dbg.
+#=========================================================================
+megs: 64
+
+arch: arm64
+machine: virt_arm
+
+display_library: nogui
+
+log: logs/bochsout-debug-arm64.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

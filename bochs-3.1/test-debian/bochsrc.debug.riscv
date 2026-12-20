@@ -1,0 +1,16 @@
+#=========================================================================
+# Bochs RISC-V64 VS2022 debug config (debug_riscv launcher)
+# Built-in virt_riscv self-test; F5 uses this file with -dbg.
+#=========================================================================
+megs: 64
+
+arch: riscv64
+machine: virt_riscv
+
+display_library: nogui
+
+log: logs/bochsout-debug-riscv.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

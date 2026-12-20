@@ -1,0 +1,866 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, jianglijia
+isa: linx
+display_name: LinxISA variable-length 16/32/48-bit subset
+install_dir: bochs-3.1/cpu/linx/generated
+formatter:
+  gpr: lx_d_reg_names
+length_policy:
+  kind: variable
+  units: [2, 4, 6, 8]
+decode:
+  bucket_shift: 0
+  bucket_mask: 0xff
+  bucket_coverage_mask: 0xff
+  fallback_bucket: any
+  lengths:
+    "2":
+      bucket_shift: 0
+      bucket_mask: 0xf
+      bucket_coverage_mask: 0xf
+      fallback_bucket: any
+    "4":
+      bucket_shift: 0
+      bucket_mask: 0xff
+      bucket_coverage_mask: 0xff
+      fallback_bucket: any
+    "6":
+      bucket_shift: 16
+      bucket_mask: 0xff
+      bucket_coverage_mask: 0x00ff0000
+      fallback_bucket: any
+
+instructions:
+# ---- 16-bit compressed forms ------------------------------------------
+- name: c_bstop
+  mnemonic: c.bstop
+  length: 2
+  mask: 0xffff
+  match: 0x0000
+  extension: compressed
+  semantics: linx_c_bstop
+  fields: {}
+  operands: []
+  disasm: "c.bstop"
+
+- name: c_bstart_direct
+  mnemonic: c.bstart.direct
+  length: 2
+  mask: 0x000f
+  match: 0x0002
+  extension: compressed
+  semantics: linx_c_bstart_direct
+  fields:
+    imm: { bits: "15:4", type: imm, signed: true, scale: 2, base: pc }
+  operands: [imm]
+  disasm: "c.bstart.direct {imm}"
+
+- name: c_bstart_cond
+  mnemonic: c.bstart.cond
+  length: 2
+  mask: 0x000f
+  match: 0x0004
+  extension: compressed
+  semantics: linx_c_bstart_cond
+  fields:
+    imm: { bits: "15:4", type: imm, signed: true, scale: 2, base: pc }
+  operands: [imm]
+  disasm: "c.bstart.cond {imm}"
+
+- name: c_mov
+  mnemonic: c.mov
+  length: 2
+  mask: 0x003f
+  match: 0x0006
+  extension: compressed
+  semantics: linx_c_mov
+  fields:
+    rd: { bits: "15:11", type: gpr }
+    sl: { bits: "10:6", type: gpr }
+  operands: [rd, sl]
+  disasm: "c.mov {rd}, {sl}"
+
+- name: c_setret
+  mnemonic: c.setret
+  length: 2
+  mask: 0xfc3f
+  match: 0x5016
+  extension: compressed
+  semantics: linx_c_setret
+  fields:
+    imm: { bits: "10:6", type: imm, scale: 2, base: pc }
+  operands: [imm]
+  disasm: "c.setret {imm}"
+
+- name: c_movi
+  mnemonic: c.movi
+  length: 2
+  mask: 0x003f
+  match: 0x0016
+  extension: compressed
+  semantics: linx_c_movi
+  fields:
+    rd: { bits: "15:11", type: gpr }
+    imm: { bits: "10:6", type: imm, signed: true }
+  operands: [rd, imm]
+  disasm: "c.movi {rd}, {imm}"
+
+- name: c_setc_eq
+  mnemonic: c.setc.eq
+  length: 2
+  mask: 0x003f
+  match: 0x0026
+  extension: compressed
+  semantics: linx_c_setc_eq
+  fields:
+    rl: { bits: "10:6", type: gpr }
+    rr: { bits: "15:11", type: gpr }
+  operands: [rl, rr]
+  disasm: "c.setc.eq {rl}, {rr}"
+
+- name: c_setc_ne
+  mnemonic: c.setc.ne
+  length: 2
+  mask: 0x003f
+  match: 0x0036
+  extension: compressed
+  semantics: linx_c_setc_ne
+  fields:
+    rl: { bits: "10:6", type: gpr }
+    rr: { bits: "15:11", type: gpr }
+  operands: [rl, rr]
+  disasm: "c.setc.ne {rl}, {rr}"
+
+- name: c_add
+  mnemonic: c.add
+  length: 2
+  mask: 0x003f
+  match: 0x0008
+  extension: compressed
+  semantics: linx_c_add
+  fields:
+    rl: { bits: "10:6", type: gpr }
+    rr: { bits: "15:11", type: gpr }
+  operands: [rl, rr]
+  disasm: "c.add t, {rl}, {rr}"
+
+- name: c_sub
+  mnemonic: c.sub
+  length: 2
+  mask: 0x003f
+  match: 0x0018
+  extension: compressed
+  semantics: linx_c_sub
+  fields:
+    rl: { bits: "10:6", type: gpr }
+    rr: { bits: "15:11", type: gpr }
+  operands: [rl, rr]
+  disasm: "c.sub t, {rl}, {rr}"
+
+- name: c_and
+  mnemonic: c.and
+  length: 2
+  mask: 0x003f
+  match: 0x0028
+  extension: compressed
+  semantics: linx_c_and
+  fields:
+    rl: { bits: "10:6", type: gpr }
+    rr: { bits: "15:11", type: gpr }
+  operands: [rl, rr]
+  disasm: "c.and t, {rl}, {rr}"
+
+- name: c_or
+  mnemonic: c.or
+  length: 2
+  mask: 0x003f
+  match: 0x0038
+  extension: compressed
+  semantics: linx_c_or
+  fields:
+    rl: { bits: "10:6", type: gpr }
+    rr: { bits: "15:11", type: gpr }
+  operands: [rl, rr]
+  disasm: "c.or t, {rl}, {rr}"
+
+- name: c_lwi
+  mnemonic: c.lwi
+  length: 2
+  mask: 0x003f
+  match: 0x000a
+  extension: compressed
+  semantics: linx_c_lwi
+  fields:
+    sl: { bits: "10:6", type: gpr }
+    "off": { bits: "15:11", type: imm, signed: true, scale: 4 }
+  operands: [sl, off]
+  disasm: "c.lwi t, [{sl} + {off}]"
+
+- name: c_ldi
+  mnemonic: c.ldi
+  length: 2
+  mask: 0x003f
+  match: 0x001a
+  extension: compressed
+  semantics: linx_c_ldi
+  fields:
+    sl: { bits: "10:6", type: gpr }
+    "off": { bits: "15:11", type: imm, signed: true, scale: 8 }
+  operands: [sl, off]
+  disasm: "c.ldi t, [{sl} + {off}]"
+
+- name: c_swi
+  mnemonic: c.swi
+  length: 2
+  mask: 0x003f
+  match: 0x002a
+  extension: compressed
+  semantics: linx_c_swi
+  fields:
+    sl: { bits: "10:6", type: gpr }
+    "off": { bits: "15:11", type: imm, signed: true, scale: 4 }
+  operands: [sl, off]
+  disasm: "c.swi [{sl} + {off}], x24"
+
+- name: c_sdi
+  mnemonic: c.sdi
+  length: 2
+  mask: 0x003f
+  match: 0x003a
+  extension: compressed
+  semantics: linx_c_sdi
+  fields:
+    sl: { bits: "10:6", type: gpr }
+    "off": { bits: "15:11", type: imm, signed: true, scale: 8 }
+  operands: [sl, off]
+  disasm: "c.sdi [{sl} + {off}], x24"
+
+- name: c_addi
+  mnemonic: c.addi
+  length: 2
+  mask: 0x003f
+  match: 0x000c
+  extension: compressed
+  semantics: linx_c_addi
+  fields:
+    sl: { bits: "10:6", type: gpr }
+    imm: { bits: "15:11", type: imm, signed: true }
+  operands: [sl, imm]
+  disasm: "c.addi t, {sl}, {imm}"
+
+- name: c_slli
+  mnemonic: c.slli
+  length: 2
+  mask: 0xf83f
+  match: 0x102c
+  extension: compressed
+  semantics: linx_c_slli
+  fields:
+    sl: { bits: "10:6", type: imm }
+  operands: [sl]
+  disasm: "c.slli t, t1, {sl}"
+
+- name: c_srli
+  mnemonic: c.srli
+  length: 2
+  mask: 0xf83f
+  match: 0x182c
+  extension: compressed
+  semantics: linx_c_srli
+  fields:
+    sl: { bits: "10:6", type: imm }
+  operands: [sl]
+  disasm: "c.srli t, t1, {sl}"
+
+# ---- 32-bit scalar forms ----------------------------------------------
+- name: bstop
+  mnemonic: bstop
+  length: 4
+  mask: 0xffffffff
+  match: 0x00000001
+  extension: base
+  semantics: linx_bstop
+  fields: {}
+  operands: []
+  disasm: "bstop"
+
+- name: acrc
+  mnemonic: acrc
+  length: 4
+  mask: 0xff0fffff
+  match: 0x000302b
+  extension: base
+  semantics: linx_acrc
+  fields:
+    idx: { bits: "23:20", type: imm }
+  operands: [idx]
+  disasm: "acrc {idx}"
+
+- name: acre
+  mnemonic: acre
+  length: 4
+  mask: 0xff0fffff
+  match: 0x0100302b
+  extension: base
+  semantics: linx_acre
+  fields:
+    idx: { bits: "23:20", type: imm }
+  operands: [idx]
+  disasm: "acre {idx}"
+
+- name: ebreak
+  mnemonic: ebreak
+  length: 4
+  mask: 0x0fffffff
+  match: 0x010102b
+  extension: base
+  semantics: linx_ebreak
+  fields: {}
+  operands: []
+  disasm: "ebreak"
+
+- name: bstart_sys
+  mnemonic: bstart.sys
+  length: 4
+  mask: 0x00007fff
+  match: 0x00001081
+  extension: block
+  semantics: linx_bstart_sys
+  fields: {}
+  operands: []
+  disasm: "bstart.sys"
+
+- name: bstart_fall
+  mnemonic: bstart.fall
+  length: 4
+  mask: 0x00007fff
+  match: 0x00001001
+  extension: block
+  semantics: linx_bstart_fall
+  fields: {}
+  operands: []
+  disasm: "bstart.fall"
+
+- name: bstart_direct
+  mnemonic: bstart.direct
+  length: 4
+  mask: 0x00007fff
+  match: 0x00002001
+  extension: block
+  semantics: linx_bstart_direct
+  fields:
+    target: { bits: "31:15", type: imm, signed: true, scale: 2, base: pc }
+  operands: [target]
+  disasm: "bstart.direct {target}"
+
+- name: bstart_cond
+  mnemonic: bstart.cond
+  length: 4
+  mask: 0x00007fff
+  match: 0x00003001
+  extension: block
+  semantics: linx_bstart_cond
+  fields:
+    target: { bits: "31:15", type: imm, signed: true, scale: 2, base: pc }
+  operands: [target]
+  disasm: "bstart.cond {target}"
+
+- name: bstart_call
+  mnemonic: bstart.call
+  length: 4
+  mask: 0x00007fff
+  match: 0x00004001
+  extension: block
+  semantics: linx_bstart_call
+  fields:
+    target: { bits: "31:15", type: imm, signed: true, scale: 2, base: pc }
+  operands: [target]
+  disasm: "bstart.call {target}"
+
+- name: bstart_ind
+  mnemonic: bstart.ind
+  length: 4
+  mask: 0x00007fff
+  match: 0x00005001
+  extension: block
+  semantics: linx_bstart_ind
+  fields:
+    target: { bits: "31:15", type: imm, signed: true, scale: 2, base: pc }
+  operands: [target]
+  disasm: "bstart.ind {target}"
+
+- name: bstart_ret
+  mnemonic: bstart.ret
+  length: 4
+  mask: 0x00007fff
+  match: 0x00007001
+  extension: block
+  semantics: linx_bstart_ret
+  fields:
+    target: { bits: "31:15", type: imm, signed: true, scale: 2, base: pc }
+  operands: [target]
+  disasm: "bstart.ret {target}"
+
+- name: bstart_split_direct
+  mnemonic: bstart.split.direct
+  length: 4
+  mask: 0x0000007f
+  match: 0x00000011
+  extension: block
+  semantics: linx_bstart_split_direct
+  fields:
+    target: { bits: "31:7", type: imm, signed: true, scale: 2, base: pc }
+  operands: [target]
+  disasm: "bstart.split.direct {target}"
+
+- name: bstart_split_cond
+  mnemonic: bstart.split.cond
+  length: 4
+  mask: 0x0000007f
+  match: 0x00000021
+  extension: block
+  semantics: linx_bstart_split_cond
+  fields:
+    target: { bits: "31:7", type: imm, signed: true, scale: 2, base: pc }
+  operands: [target]
+  disasm: "bstart.split.cond {target}"
+
+- name: fentry
+  mnemonic: fentry
+  length: 4
+  mask: 0x0000707f
+  match: 0x00000041
+  extension: block
+  semantics: linx_fentry
+  fields:
+    size:
+      type: expr
+      expr: "(((insn >> 7) & 31) << 10) | (((insn >> 25) & 0x7f) << 3)"
+      hex: true
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: gpr }
+  operands: [size, ls, rs]
+  disasm: "fentry sp, 0x{size}, {ls}, {rs}"
+
+- name: fexit
+  mnemonic: fexit
+  length: 4
+  mask: 0x0000707f
+  match: 0x00001041
+  extension: block
+  semantics: linx_fexit
+  fields:
+    size:
+      type: expr
+      expr: "(((insn >> 7) & 31) << 10) | (((insn >> 25) & 0x7f) << 3)"
+      hex: true
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: gpr }
+  operands: [size, ls, rs]
+  disasm: "fexit sp, 0x{size}, {ls}, {rs}"
+
+- name: fret_ra
+  mnemonic: fret.ra
+  length: 4
+  mask: 0x0000707f
+  match: 0x00002041
+  extension: block
+  semantics: linx_fret_ra
+  fields: {}
+  operands: []
+  disasm: "fret.ra"
+
+- name: fret_stk
+  mnemonic: fret.stk
+  length: 4
+  mask: 0x0000707f
+  match: 0x00003041
+  extension: block
+  semantics: linx_fret_stk
+  fields: {}
+  operands: []
+  disasm: "fret.stk"
+
+- name: addtpc
+  mnemonic: addtpc
+  length: 4
+  mask: 0x0000007f
+  match: 0x00000007
+  extension: base
+  semantics: linx_addtpc
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    imm: { bits: "31:12", type: imm, signed: true, scale: 4096, base: pc }
+  operands: [rd, imm]
+  disasm: "addtpc {rd}, {imm}"
+
+- name: lui
+  mnemonic: lui
+  length: 4
+  mask: 0x0000007f
+  match: 0x00000017
+  extension: base
+  semantics: linx_lui
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    imm20: { bits: "31:12", type: imm, signed: true, scale: 4096 }
+  operands: [rd, imm20]
+  disasm: "lui {rd}, 0x{imm20}"
+
+- name: add
+  mnemonic: add
+  length: 4
+  mask: 0x0000707f
+  match: 0x00000005
+  extension: base
+  semantics: linx_add
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: src, rtype_bits: "26:25", shamt_bits: "31:27", logic: false }
+  operands: [rd, ls, rs]
+  disasm: "add {rd}, {ls}, {rs}"
+
+- name: sub
+  mnemonic: sub
+  length: 4
+  mask: 0x0000707f
+  match: 0x00001005
+  extension: base
+  semantics: linx_sub
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: src, rtype_bits: "26:25", shamt_bits: "31:27", logic: false }
+  operands: [rd, ls, rs]
+  disasm: "sub {rd}, {ls}, {rs}"
+
+- name: and
+  mnemonic: and
+  length: 4
+  mask: 0x0000707f
+  match: 0x00002005
+  extension: base
+  semantics: linx_and
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: src, rtype_bits: "26:25", shamt_bits: "31:27", logic: true }
+  operands: [rd, ls, rs]
+  disasm: "and {rd}, {ls}, {rs}"
+
+- name: or
+  mnemonic: or
+  length: 4
+  mask: 0x0000707f
+  match: 0x00003005
+  extension: base
+  semantics: linx_or
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: src, rtype_bits: "26:25", shamt_bits: "31:27", logic: true }
+  operands: [rd, ls, rs]
+  disasm: "or {rd}, {ls}, {rs}"
+
+- name: xor
+  mnemonic: xor
+  length: 4
+  mask: 0x0000707f
+  match: 0x00004005
+  extension: base
+  semantics: linx_xor
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: src, rtype_bits: "26:25", shamt_bits: "31:27", logic: true }
+  operands: [rd, ls, rs]
+  disasm: "xor {rd}, {ls}, {rs}"
+
+- name: srl
+  mnemonic: srl
+  length: 4
+  mask: 0x0000707f
+  match: 0x00005005
+  extension: base
+  semantics: linx_srl
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: src, rtype_bits: "26:25", shamt_bits: "31:27", logic: true }
+  operands: [rd, ls, rs]
+  disasm: "srl {rd}, {ls}, {rs}"
+
+- name: sra
+  mnemonic: sra
+  length: 4
+  mask: 0x0000707f
+  match: 0x00006005
+  extension: base
+  semantics: linx_sra
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: src, rtype_bits: "26:25", shamt_bits: "31:27", logic: true }
+  operands: [rd, ls, rs]
+  disasm: "sra {rd}, {ls}, {rs}"
+
+- name: sll
+  mnemonic: sll
+  length: 4
+  mask: 0x0000707f
+  match: 0x00007005
+  extension: base
+  semantics: linx_sll
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: src, rtype_bits: "26:25", shamt_bits: "31:27", logic: true }
+  operands: [rd, ls, rs]
+  disasm: "sll {rd}, {ls}, {rs}"
+
+- name: addi
+  mnemonic: addi
+  length: 4
+  mask: 0x0000707f
+  match: 0x00000015
+  extension: base
+  semantics: linx_addi
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    imm: { bits: "31:20", type: imm }
+  operands: [rd, ls, imm]
+  disasm: "addi {rd}, {ls}, 0x{imm}"
+
+- name: subi
+  mnemonic: subi
+  length: 4
+  mask: 0x0000707f
+  match: 0x00001015
+  extension: base
+  semantics: linx_subi
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    imm: { bits: "31:20", type: imm }
+  operands: [rd, ls, imm]
+  disasm: "subi {rd}, {ls}, 0x{imm}"
+
+- name: andi
+  mnemonic: andi
+  length: 4
+  mask: 0x0000707f
+  match: 0x00002015
+  extension: base
+  semantics: linx_andi
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    imm: { bits: "31:20", type: imm }
+  operands: [rd, ls, imm]
+  disasm: "andi {rd}, {ls}, 0x{imm}"
+
+- name: ori
+  mnemonic: ori
+  length: 4
+  mask: 0x0000707f
+  match: 0x00003015
+  extension: base
+  semantics: linx_ori
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    imm: { bits: "31:20", type: imm }
+  operands: [rd, ls, imm]
+  disasm: "ori {rd}, {ls}, 0x{imm}"
+
+- name: xori
+  mnemonic: xori
+  length: 4
+  mask: 0x0000707f
+  match: 0x00004015
+  extension: base
+  semantics: linx_xori
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    imm: { bits: "31:20", type: imm }
+  operands: [rd, ls, imm]
+  disasm: "xori {rd}, {ls}, 0x{imm}"
+
+- name: srli
+  mnemonic: srli
+  length: 4
+  mask: 0x0000707f
+  match: 0x00005015
+  extension: base
+  semantics: linx_srli
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    imm: { bits: "31:20", type: imm }
+  operands: [rd, ls, imm]
+  disasm: "srli {rd}, {ls}, 0x{imm}"
+
+- name: srai
+  mnemonic: srai
+  length: 4
+  mask: 0x0000707f
+  match: 0x00006015
+  extension: base
+  semantics: linx_srai
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    imm: { bits: "31:20", type: imm }
+  operands: [rd, ls, imm]
+  disasm: "srai {rd}, {ls}, 0x{imm}"
+
+- name: slli
+  mnemonic: slli
+  length: 4
+  mask: 0x0000707f
+  match: 0x00007015
+  extension: base
+  semantics: linx_slli
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    imm: { bits: "31:20", type: imm }
+  operands: [rd, ls, imm]
+  disasm: "slli {rd}, {ls}, 0x{imm}"
+
+- name: pcr_ld
+  mnemonic: ld.pcr
+  length: 4
+  mask: 0x0000707f
+  match: 0x00003039
+  extension: base
+  semantics: linx_ld_pcr
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    target: { bits: "31:15", type: imm, signed: true, base: pc }
+  operands: [rd, target]
+  disasm: "ld.pcr {rd}, {target}"
+
+- name: pcr_lw
+  mnemonic: lw.pcr
+  length: 4
+  mask: 0x0000707f
+  match: 0x00002039
+  extension: base
+  semantics: linx_lw_pcr
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    target: { bits: "31:15", type: imm, signed: true, base: pc }
+  operands: [rd, target]
+  disasm: "lw.pcr {rd}, {target}"
+
+- name: pcr_lb
+  mnemonic: lb.pcr
+  length: 4
+  mask: 0x0000707f
+  match: 0x00000039
+  extension: base
+  semantics: linx_lb_pcr
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    target: { bits: "31:15", type: imm, signed: true, base: pc }
+  operands: [rd, target]
+  disasm: "lb.pcr {rd}, {target}"
+
+- name: cmp_eq
+  mnemonic: "cmp.{c}"
+  length: 4
+  mask: 0x0000007f
+  match: 0x00000045
+  extension: base
+  semantics: linx_cmp
+  fields:
+    c:
+      bits: "14:12"
+      type: enum
+      enum: { 0: eq, 1: ne, 2: and, 3: or, 4: lt, 5: ge, 6: ltu, 7: geu }
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: src, rtype_bits: "26:25", shamt_bits: "31:27", logic_expr: "v_c == 2 || v_c == 3" }
+  operands: [rd, ls, rs]
+  disasm: "cmp.{c} {rd}, {ls}, {rs}"
+
+- name: cmp_eq_i
+  mnemonic: "cmp.{c}i"
+  length: 4
+  mask: 0x0000007f
+  match: 0x00000055
+  extension: base
+  semantics: linx_cmp_i
+  fields:
+    c:
+      bits: "14:12"
+      type: enum
+      enum: { 0: eq, 1: ne, 2: and, 3: or, 4: lt, 5: ge, 6: ltu, 7: geu }
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    imm: { bits: "31:20", type: imm }
+  operands: [rd, ls, imm]
+  disasm: "cmp.{c}i {rd}, {ls}, 0x{imm}"
+
+- name: mul
+  mnemonic: mul
+  length: 4
+  mask: 0x0000707f
+  match: 0x00000047
+  extension: base
+  semantics: linx_mul
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: gpr }
+  operands: [rd, ls, rs]
+  disasm: "mul {rd}, {ls}, {rs}"
+
+- name: mulw
+  mnemonic: mulw
+  length: 4
+  mask: 0x0000707f
+  match: 0x00002047
+  extension: base
+  semantics: linx_mulw
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: gpr }
+  operands: [rd, ls, rs]
+  disasm: "mulw {rd}, {ls}, {rs}"
+
+- name: div
+  mnemonic: div
+  length: 4
+  mask: 0x0000707f
+  match: 0x00000057
+  extension: base
+  semantics: linx_div
+  fields:
+    rd: { bits: "11:7", type: gpr }
+    ls: { bits: "19:15", type: gpr }
+    rs: { bits: "24:20", type: gpr }
+  operands: [rd, ls, rs]
+  disasm: "div {rd}, {ls}, {rs}"
+
+# ---- 48-bit HL forms --------------------------------------------------
+- name: hl_ld_pcr
+  mnemonic: hl.ld.pcr
+  length: 6
+  mask: 0x00000000707fffff
+  match: 0x000000003039001e
+  extension: hl
+  semantics: linx_hl_ld_pcr
+  fields:
+    rd: { bits: "27:23", type: gpr }
+    target:
+      type: expr
+      expr: "(Bit64s)((((Bit64s)(((Bit64u)((insn >> 4) & 0xfff) << 52) >> 52)) << 17) | ((insn >> 31) & 0x1ffff))"
+      base: pc
+  operands: [rd, target]
+  disasm: "hl.ld.pcr {rd}, {target}"

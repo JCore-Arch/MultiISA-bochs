@@ -1,0 +1,20 @@
+1 VERSIONINFO
+FILEVERSION 0, 7, 0, 0
+{
+ BLOCK "StringFileInfo"
+ {
+  BLOCK "040904B0"
+  {
+   VALUE "FileDescription", "MultiISA-bochs 5-ISA Emulator"
+   VALUE "FileVersion", "0.7.0"
+   VALUE "LegalCopyright", "Copyright \251 2001-2019 The Bochs Project"
+   VALUE "ProductName", "MultiISA-bochs"
+   VALUE "ProductVersion", "MultiISA-bochs v0.7.0 (based on Bochs 3.1)"
+   VALUE "OriginalFilename", "BOCHS.EXE"
+  }
+ }
+ BLOCK "VarFileInfo"
+ {
+   VALUE "Translation", 1033, 1300
+ }
+}

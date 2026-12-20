@@ -1,0 +1,14 @@
+#=========================================================================
+# Bochs RISC-V64 in a graphical (win32) window: OpenSBI + payload smoke test
+#=========================================================================
+megs: 256
+
+arch: riscv64
+machine: virt_riscv
+firmware: file="bochs-3.1/test-debian/opensbi-payload.bin", format=raw, address=0x80000000
+display_library: win32
+log: logs/bochsout-opensbi-payload-gui.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

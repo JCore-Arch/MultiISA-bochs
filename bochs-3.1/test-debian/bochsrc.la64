@@ -1,0 +1,15 @@
+#=========================================================================
+# Bochs multi-ISA: LoongArch64 virt machine self-test
+#=========================================================================
+megs: 64
+
+arch: loongarch64
+machine: virt_loong
+
+display_library: nogui
+
+log: logs/bochsout-la64.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

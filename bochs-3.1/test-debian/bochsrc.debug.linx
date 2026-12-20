@@ -1,0 +1,16 @@
+#=========================================================================
+# Bochs LinxISA VS2022 debug config (debug_linx launcher)
+# Built-in virt_linx self-test; F5 uses this file with -dbg.
+#=========================================================================
+megs: 128
+
+arch: linxisa
+machine: virt_linx
+
+display_library: nogui
+
+log: logs/bochsout-debug-linx.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

@@ -1,0 +1,28 @@
+#=========================================================================
+# Bochs ARM64: Debian 13 kernel + minimal login initramfs (nogui)
+#
+# The full Debian arm64 root image is not part of the workspace; this config
+# boots the real Debian 6.12 arm64 kernel against a tiny initramfs that runs
+# a credential-checking login (root/bochs) and an evidence shell.
+#
+#   initramfs source : tools/arm64-login/init.c + tools/arm64-login/mkcpio.py
+#   build            : tools/build_arm64_login_initramfs.sh
+#   build output     : tests/arm64-login-build/arm64-login.cpio
+#   logs             : logs/
+#=========================================================================
+megs: 1024
+
+arch: arm64
+machine: virt_arm
+
+firmware: file="boot.fs/arm64-boot/vmlinuz", format=raw, address=0x40200000
+initrd: file="tests/arm64-login-build/arm64-login.cpio", address=0x50000000
+bootargs: "console=ttyAMA0 earlycon=pl011,0x09000000 rdinit=/init loglevel=7 bochs.autologin=1 panic=-1 nokaslr kpti=off cryptomgr.notests"
+
+display_library: nogui
+
+log: logs/bochsout-arm64-login-initrd.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

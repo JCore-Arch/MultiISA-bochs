@@ -1,0 +1,18 @@
+#=========================================================================
+# Bochs LoongArch64: Linux vmlinux + built-in DTB/initramfs (no GUI)
+#=========================================================================
+megs: 256
+
+arch: loongarch64
+machine: virt_loong_linux
+
+firmware: file="boot.fs/loongarch-boot/vmlinux", format=elf
+bootargs: "console=ttyS0,115200 earlycon=uart8250,mmio,0x1fe001e0 rdinit=/init ignore_loglevel LOGIN_TIMEOUT=0"
+
+display_library: nogui
+
+log: logs/bochsout-la64-linux.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

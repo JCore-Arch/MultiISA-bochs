@@ -1,0 +1,16 @@
+#=========================================================================
+# Bochs LoongArch64 VS2022 debug config (debug_loongarch launcher)
+# Built-in virt_loong self-test; F5 uses this file with -dbg.
+#=========================================================================
+megs: 64
+
+arch: loongarch64
+machine: virt_loong
+
+display_library: nogui
+
+log: logs/bochsout-debug-loongarch.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

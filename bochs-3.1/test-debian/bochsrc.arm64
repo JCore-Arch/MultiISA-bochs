@@ -1,0 +1,15 @@
+#=========================================================================
+# Bochs multi-ISA: ARM64 virt machine self-test
+#=========================================================================
+megs: 64
+
+arch: arm64
+machine: virt_arm
+
+display_library: nogui
+
+log: logs/bochsout-arm64.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

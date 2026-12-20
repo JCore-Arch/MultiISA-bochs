@@ -1,0 +1,60 @@
+# Build outputs
+bochs-3.1/obj-release/
+bochs-3.1/obj-debug/
+bochs-3.1/config-linux.h
+build-linux/
+/dist/
+/bin/
+.venv/
+*.obj
+*.o
+*.a
+*.so
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.idb
+*.res
+*.tlog
+*.exe
+.vs/
+
+# Visual Studio per-user state
+*.vcxproj.user
+*.vsidx
+
+# Runtime logs / traces / snapshots
+/logs/
+/tests/
+*.log
+*.snap
+bochsout*
+bochs-console*
+ctrace-*.jsonl
+fdt-virt-arm.dtb
+
+# Large external boot assets
+/boot.fs/
+*.raw
+*.qcow2
+*.lock
+
+# Python & test caches / artifacts
+__pycache__/
+.pytest_cache/
+*.pyc
+test-*.out
+test-*.err
+test-*.cmds.txt
+dbg-*.out
+dbg-*.err
+dbg-*.cmds.txt
+
+# Intermediate generated tables & scratch payloads
+/tools/isa_desc/generated/
+bochs-3.1/test-debian/linx-*.elf
+bochs-3.1/test-debian/bochsrc.linx-diff.*
+bochs-3.1/test-debian/*.cpio
+bochs-3.1/test-debian/linxinit
+bochs-3.1/test-debian/linx-login-root/

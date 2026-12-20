@@ -1,0 +1,22 @@
+#=========================================================================
+# Bochs LinxISA: official LinxISA Linux vmlinux + initramfs (nogui debug)
+#=========================================================================
+# RAM must stay <= 256 MiB: the virt_linx UART window lives at
+# 0x10000000 and must not be shadowed by the RAM fast path.
+megs: 256
+
+arch: linxisa
+machine: virt_linx
+
+firmware: file="boot.fs/linx-boot/linx-vmlinux.elf", format=elf
+initrd: file="boot.fs/linx-boot/linx-initramfs-login.cpio", address=0xE00000
+
+bootargs: "lpj=1000000 loglevel=8 console=ttyS0 panic=-1"
+
+display_library: nogui
+
+log: logs/bochsout-linx-linux-nogui.txt
+panic: action=report
+error: action=report
+info: action=report
+debug: action=ignore

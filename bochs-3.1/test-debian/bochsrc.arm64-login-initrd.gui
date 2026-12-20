@@ -1,0 +1,23 @@
+#=========================================================================
+# Bochs ARM64: Debian 13 kernel + minimal login initramfs (X11 GUI)
+#
+# Same guest as bochsrc.arm64-login-initrd.nogui, but the host window shows
+# the machine text console.  The freestanding init performs the login and
+# prints ARM64-LOGIN-OK / uid=0(root); no keyboard input is required.
+#=========================================================================
+megs: 1024
+
+arch: arm64
+machine: virt_arm
+
+firmware: file="boot.fs/arm64-boot/vmlinuz", format=raw, address=0x40200000
+initrd: file="tests/arm64-login-build/arm64-login.cpio", address=0x50000000
+bootargs: "console=ttyAMA0 earlycon=pl011,0x09000000 rdinit=/init loglevel=7 bochs.autologin=1 panic=-1 nokaslr kpti=off cryptomgr.notests"
+
+display_library: x
+
+log: logs/bochsout-arm64-login-initrd-gui.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

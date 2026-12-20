@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Bochs 5-ISA unified instruction metadata",
+  "type": "object",
+  "required": ["isa", "display_name", "length_policy", "decode", "instructions"],
+  "properties": {
+    "isa": { "type": "string", "minLength": 1 },
+    "display_name": { "type": "string" },
+    "install_dir": { "type": "string" },
+    "length_policy": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["fixed", "variable"] },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "units": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "decode": {
+      "type": "object",
+      "required": ["bucket_shift", "bucket_mask", "bucket_coverage_mask"],
+      "properties": {
+        "bucket_shift": { "type": "integer", "minimum": 0 },
+        "bucket_mask": { "type": "integer", "minimum": 1 },
+        "bucket_coverage_mask": { "type": "integer", "minimum": 0 },
+        "fallback_bucket": { "type": "string" },
+        "lengths": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["bucket_shift", "bucket_mask", "bucket_coverage_mask"],
+            "properties": {
+              "bucket_shift": { "type": "integer", "minimum": 0 },
+              "bucket_mask": { "type": "integer", "minimum": 1 },
+              "bucket_coverage_mask": { "type": "integer", "minimum": 0 },
+              "fallback_bucket": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "instructions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "mnemonic", "length", "mask", "match", "fields"],
+        "properties": {
+          "name": { "type": "string" },
+          "mnemonic": { "type": "string" },
+          "opcode_id": { "type": "integer", "minimum": 1 },
+          "length": { "type": "integer", "minimum": 1 },
+          "mask": { "type": "integer", "minimum": 0 },
+          "match": { "type": "integer", "minimum": 0 },
+          "test_encoding": { "type": "integer", "minimum": 0 },
+          "bucket": { "type": "string" },
+          "extension": { "type": "string" },
+          "semantics": { "type": "string" },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "bits": {
+                  "oneOf": [
+                    { "type": "string" },
+                    { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+                  ]
+                },
+                "type": { "type": "string" },
+                "signed": { "type": "boolean" },
+                "scale": { "type": "integer" },
+                "shift": { "type": "integer" },
+                "mul": { "type": "integer" },
+                "expr": { "type": "string" },
+                "logic_expr": { "type": "string" },
+                "rtype_bits": { "type": "string" },
+                "shamt_bits": { "type": "string" },
+                "base": { "type": "string" },
+                "enum": { "type": "object" }
+              }
+            }
+          },
+          "operands": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "disasm": { "type": "string" }
+        }
+      }
+    }
+  }
+}

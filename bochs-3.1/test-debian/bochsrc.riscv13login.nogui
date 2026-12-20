@@ -1,0 +1,26 @@
+#=========================================================================
+# Bochs RISC-V64: Debian 13 nocloud riscv64, headless login test
+#
+# Same guest image as bochsrc.riscv13login, but the host display is nogui
+# so it can run in CI.  The guest console is the 16550 UART (ttyS0) and is
+# captured in logs/bochs-console-virt_riscv.log.
+#=========================================================================
+megs: 256
+
+cpu: ips=100000000
+
+arch: riscv64
+machine: virt_riscv
+
+firmware: file="boot.fs/riscv-boot/opensbi19-clean-linux.bin", format=raw, address=0x80000000
+initrd: file="boot.fs/riscv-boot/initrd-vio.img", address=0x84000000
+bootargs: "root=PARTUUID=0692ea27-98d7-4f7c-8c8b-37eb40444e8b ro console=ttyS0 earlycon=uart8250,mmio,0x10000000 devtmpfs.mount=1 quiet systemd.show_status=1 apparmor=0 cryptomgr.notests initcall_blacklist=crypto_kdf108_init,jent_mod_init,init_encrypted systemd.mask=apparmor.service systemd.mask=systemd-networkd.service systemd.mask=systemd-networkd.socket systemd.mask=grub-common.service systemd.mask=e2scrub_reap.service systemd.mask=systemd-fsck@.service"
+virtio_blk: file="boot.fs/riscv-boot/debian-13-nocloud-riscv64-test.raw"
+
+display_library: nogui
+
+log: logs/bochsout-riscv13login-nogui.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

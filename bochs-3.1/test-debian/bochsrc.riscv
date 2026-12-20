@@ -1,0 +1,15 @@
+#=========================================================================
+# Bochs multi-ISA: RISC-V64 virt machine self-test
+#=========================================================================
+megs: 64
+
+arch: riscv64
+machine: virt_riscv
+
+display_library: nogui
+
+log: logs/bochsout-riscv.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

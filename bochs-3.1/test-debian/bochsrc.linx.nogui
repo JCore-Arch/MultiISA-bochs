@@ -1,0 +1,15 @@
+#=========================================================================
+# Bochs LinxISA self-test: headless variant for automated tests
+#=========================================================================
+megs: 128
+
+arch: linxisa
+machine: virt_linx
+
+display_library: nogui
+
+log: logs/bochsout-linx-nogui.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

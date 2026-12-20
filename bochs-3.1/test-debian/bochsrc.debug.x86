@@ -1,0 +1,22 @@
+#=========================================================================
+# Bochs x86-64 VS2022 debug config (debug_x86 launcher)
+# Paths are relative to the repository root; F5 uses this file with -dbg.
+#=========================================================================
+megs: 64
+
+romimage: file="bochs-3.1/bios/BIOS-bochs-latest"
+vgaromimage: file="bochs-3.1/bios/VGABIOS-lgpl/VGABIOS-lgpl-latest.bin"
+
+cpu: model=p2_klamath, ips=15000000, reset_on_triple_fault=1
+pci: enabled=1, chipset=i440fx
+vga: extension=vbe, update_freq=10
+keyboard: serial_delay=250, paste_delay=100000
+mouse: enabled=0
+
+display_library: nogui
+
+log: logs/bochsout-debug-x86.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

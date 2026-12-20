@@ -1,0 +1,30 @@
+#=========================================================================
+# Bochs x86-64: Debian 13 nocloud amd64 (GPT, BIOS boot partition)
+#=========================================================================
+megs: 2048
+
+romimage: file="bochs-3.1/bios/BIOS-bochs-latest"
+vgaromimage: file="bochs-3.1/bios/VGABIOS-lgpl/VGABIOS-lgpl-latest.bin"
+
+ata0: enabled=1, ioaddr1=0x1f0, ioaddr2=0x3f0, irq=14
+ata0-master: type=disk, mode=flat, translation=lba, path="boot.fs/amd64-boot/debian-13-nocloud-amd64-test.raw", cylinders=6241, heads=16, spt=63
+
+boot: disk
+
+cpu: model=corei7_haswell_4770, ips=100000000
+
+pci: enabled=1, chipset=i440fx
+vga: extension=vbe, update_freq=10
+keyboard: serial_delay=250, paste_delay=100000
+mouse: enabled=0
+clock: sync=slowdown
+
+com1: enabled=1, mode=file, dev="logs/serial-amd64.txt"
+
+display_library: win32
+
+log: logs/bochsout-amd64-13.txt
+panic: action=fatal
+error: action=report
+info: action=report
+debug: action=ignore

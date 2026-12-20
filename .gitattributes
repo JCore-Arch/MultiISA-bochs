@@ -1,0 +1,49 @@
+* text=auto
+*.cc text eol=lf
+*.h text eol=lf
+*.c text eol=lf
+*.inc text eol=lf
+*.def text eol=lf
+*.y text eol=lf
+*.l text eol=lf
+*.ac text eol=lf
+*.in text eol=lf
+*.m4 text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.pl text eol=lf
+*.perl text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.cff text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+bochs-3.1/configure text eol=lf
+bochs-3.1/config.guess text eol=lf
+bochs-3.1/config.sub text eol=lf
+bochs-3.1/install-sh text eol=lf
+bochs-3.1/ltmain.sh text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sln text eol=crlf
+*.vcxproj text eol=crlf
+*.vcxproj.filters text eol=crlf
+*.rc text eol=crlf
+*.nsi text eol=crlf
+*.bin binary
+*.elf binary
+*.cpio binary
+*.exe binary
+*.png binary
+*.fd binary
+*.img binary
+*.ico binary
+*.bmp binary
+*.icns binary
+*.gz binary
+*.sit binary
+*.data binary
+bochs-3.1/bios/BIOS-bochs-* binary
+bochs-3.1/bios/VGABIOS-elpin/VGABIOS-elpin-2.40 binary

@@ -1,0 +1,41 @@
+name: windows-build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  msbuild:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Release x64
+        run: msbuild MulArchBochsEx.sln /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
+
+      - name: Verify output
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "bochs-3.1\obj-release\bochs.exe")) {
+            throw "bochs.exe was not produced"
+          }
+
+      - name: Run core regression suite
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File test_all.ps1
+
+      - name: Upload regression logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-regression-logs
+          path: |
+            logs/
+            tests/
+          if-no-files-found: ignore

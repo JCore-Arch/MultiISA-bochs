@@ -1,0 +1,549 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, jianglijia
+isa: arm64
+display_name: ARM64 (AArch64) fixed 4-byte subset
+install_dir: bochs-3.1/cpu/arm/generated
+formatter:
+  gpr_x: arm_dbg_x
+  gpr_w: arm_dbg_w
+length_policy:
+  kind: fixed
+  bytes: 4
+decode:
+  bucket_shift: 24
+  bucket_mask: 0xff
+  bucket_coverage_mask: 0xff000000
+  fallback_bucket: any
+
+instructions:
+- name: nop
+  mnemonic: nop
+  length: 4
+  mask: 0xffffffff
+  match: 0xd503201f
+  extension: base
+  semantics: arm64_nop
+  fields: {}
+  operands: []
+  disasm: "nop"
+
+- name: b
+  mnemonic: b
+  length: 4
+  mask: 0xfc000000
+  match: 0x14000000
+  extension: base
+  semantics: arm64_b
+  fields:
+    imm26: { bits: "25:0", type: imm, signed: true, scale: 4, base: pc, pc_format: arm }
+  operands: [target]
+  disasm: "b {imm26}"
+
+- name: bl
+  mnemonic: bl
+  length: 4
+  mask: 0xfc000000
+  match: 0x94000000
+  extension: base
+  semantics: arm64_bl
+  fields:
+    imm26: { bits: "25:0", type: imm, signed: true, scale: 4, base: pc, pc_format: arm }
+  operands: [target]
+  disasm: "bl {imm26}"
+
+- name: b.cond
+  mnemonic: "b.{cond}"
+  length: 4
+  mask: 0xff000010
+  match: 0x54000000
+  extension: base
+  semantics: arm64_b_cond
+  fields:
+    cond:
+      bits: "3:0"
+      type: enum
+      enum:
+        0: eq
+        1: ne
+        2: cs
+        3: cc
+        4: mi
+        5: pl
+        6: vs
+        7: vc
+        8: hi
+        9: ls
+        10: ge
+        11: lt
+        12: gt
+        13: le
+        14: al
+        15: nv
+    imm19: { bits: "23:5", type: imm, signed: true, scale: 4, base: pc, pc_format: arm }
+  operands: [imm19]
+  disasm: "b.{cond} {imm19}"
+
+- name: cbz_w
+  mnemonic: cbz
+  length: 4
+  mask: 0xff000000
+  match: 0x34000000
+  extension: base
+  semantics: arm64_cbz
+  fields:
+    rt: { bits: "4:0", type: gpr_w }
+    imm19: { bits: "23:5", type: imm, signed: true, scale: 4, base: pc, pc_format: arm }
+  operands: [rt, imm19]
+  disasm: "cbz {rt}, {imm19}"
+
+- name: cbnz_w
+  mnemonic: cbnz
+  length: 4
+  mask: 0xff000000
+  match: 0x35000000
+  extension: base
+  semantics: arm64_cbnz
+  fields:
+    rt: { bits: "4:0", type: gpr_w }
+    imm19: { bits: "23:5", type: imm, signed: true, scale: 4, base: pc, pc_format: arm }
+  operands: [rt, imm19]
+  disasm: "cbnz {rt}, {imm19}"
+
+- name: cbz_x
+  mnemonic: cbz
+  length: 4
+  mask: 0xff000000
+  match: 0xb4000000
+  extension: base
+  semantics: arm64_cbz
+  fields:
+    rt: { bits: "4:0", type: gpr_x }
+    imm19: { bits: "23:5", type: imm, signed: true, scale: 4, base: pc, pc_format: arm }
+  operands: [rt, imm19]
+  disasm: "cbz {rt}, {imm19}"
+
+- name: cbnz_x
+  mnemonic: cbnz
+  length: 4
+  mask: 0xff000000
+  match: 0xb5000000
+  extension: base
+  semantics: arm64_cbnz
+  fields:
+    rt: { bits: "4:0", type: gpr_x }
+    imm19: { bits: "23:5", type: imm, signed: true, scale: 4, base: pc, pc_format: arm }
+  operands: [rt, imm19]
+  disasm: "cbnz {rt}, {imm19}"
+
+- name: tbz
+  mnemonic: tbz
+  length: 4
+  mask: 0x7f000000
+  match: 0x36000000
+  extension: base
+  semantics: arm64_tbz
+  fields:
+    rt: { bits: "4:0", type: gpr_x }
+    bit:
+      type: expr
+      expr: "(((insn >> 31) & 1) << 5) | ((insn >> 19) & 31)"
+    imm14: { bits: "18:5", type: imm, signed: true, scale: 4, base: pc, pc_format: arm }
+  operands: [rt, bit, imm14]
+  disasm: "tbz {rt}, #{bit}, {imm14}"
+
+- name: tbnz
+  mnemonic: tbnz
+  length: 4
+  mask: 0x7f000000
+  match: 0x37000000
+  extension: base
+  semantics: arm64_tbnz
+  fields:
+    rt: { bits: "4:0", type: gpr_x }
+    bit:
+      type: expr
+      expr: "(((insn >> 31) & 1) << 5) | ((insn >> 19) & 31)"
+    imm14: { bits: "18:5", type: imm, signed: true, scale: 4, base: pc, pc_format: arm }
+  operands: [rt, bit, imm14]
+  disasm: "tbnz {rt}, #{bit}, {imm14}"
+
+- name: br
+  mnemonic: br
+  length: 4
+  mask: 0xfffffc1f
+  match: 0xd61f0000
+  extension: base
+  semantics: arm64_br
+  fields:
+    rn: { bits: "9:5", type: gpr_x }
+  operands: [rn]
+  disasm: "br {rn}"
+
+- name: blr
+  mnemonic: blr
+  length: 4
+  mask: 0xfffffc1f
+  match: 0xd63f0000
+  extension: base
+  semantics: arm64_blr
+  fields:
+    rn: { bits: "9:5", type: gpr_x }
+  operands: [rn]
+  disasm: "blr {rn}"
+
+- name: ret
+  mnemonic: ret
+  length: 4
+  mask: 0xfffffc1f
+  match: 0xd65f0000
+  extension: base
+  semantics: arm64_ret
+  fields:
+    rn: { bits: "9:5", type: gpr_x }
+  operands: [rn]
+  disasm: "ret {rn}"
+
+- name: adr
+  mnemonic: adr
+  length: 4
+  mask: 0x9f000000
+  match: 0x10000000
+  extension: base
+  semantics: arm64_adr
+  fields:
+    rd: { bits: "4:0", type: gpr_x }
+    imm: { bits: ["23:5", "30:29"], type: imm, signed: true, scale: 1, base: pc, pc_format: arm }
+  operands: [rd, imm]
+  disasm: "adr {rd}, {imm}"
+
+- name: adrp
+  mnemonic: adrp
+  length: 4
+  mask: 0x9f000000
+  match: 0x90000000
+  extension: base
+  semantics: arm64_adrp
+  fields:
+    rd: { bits: "4:0", type: gpr_x }
+    imm: { bits: ["23:5", "30:29"], type: imm, signed: true, scale: 4096, base: pc_page, pc_format: arm }
+  operands: [rd, imm]
+  disasm: "adrp {rd}, {imm}"
+
+- name: add_w
+  mnemonic: add
+  length: 4
+  mask: 0xffc00000
+  match: 0x11000000
+  extension: base
+  semantics: arm64_add_imm
+  fields:
+    rd: { bits: "4:0", type: gpr_w }
+    rn: { bits: "9:5", type: gpr_w }
+    imm12: { bits: "21:10", type: imm }
+  operands: [rd, rn, imm12]
+  disasm: "add {rd}, {rn}, #{imm12}"
+
+- name: adds_w
+  mnemonic: adds
+  length: 4
+  mask: 0xffc00000
+  match: 0x31000000
+  extension: base
+  semantics: arm64_adds_imm
+  fields:
+    rd: { bits: "4:0", type: gpr_w }
+    rn: { bits: "9:5", type: gpr_w }
+    imm12: { bits: "21:10", type: imm }
+  operands: [rd, rn, imm12]
+  disasm: "adds {rd}, {rn}, #{imm12}"
+
+- name: sub_w
+  mnemonic: sub
+  length: 4
+  mask: 0xffc00000
+  match: 0x51000000
+  extension: base
+  semantics: arm64_sub_imm
+  fields:
+    rd: { bits: "4:0", type: gpr_w }
+    rn: { bits: "9:5", type: gpr_w }
+    imm12: { bits: "21:10", type: imm }
+  operands: [rd, rn, imm12]
+  disasm: "sub {rd}, {rn}, #{imm12}"
+
+- name: subs_w
+  mnemonic: subs
+  length: 4
+  mask: 0xffc00000
+  match: 0x71000000
+  extension: base
+  semantics: arm64_subs_imm
+  fields:
+    rd: { bits: "4:0", type: gpr_w }
+    rn: { bits: "9:5", type: gpr_w }
+    imm12: { bits: "21:10", type: imm }
+  operands: [rd, rn, imm12]
+  disasm: "subs {rd}, {rn}, #{imm12}"
+
+- name: add_x
+  mnemonic: add
+  length: 4
+  mask: 0xffc00000
+  match: 0x91000000
+  extension: base
+  semantics: arm64_add_imm
+  fields:
+    rd: { bits: "4:0", type: gpr_x }
+    rn: { bits: "9:5", type: gpr_x }
+    imm12: { bits: "21:10", type: imm }
+  operands: [rd, rn, imm12]
+  disasm: "add {rd}, {rn}, #{imm12}"
+
+- name: adds_x
+  mnemonic: adds
+  length: 4
+  mask: 0xffc00000
+  match: 0xb1000000
+  extension: base
+  semantics: arm64_adds_imm
+  fields:
+    rd: { bits: "4:0", type: gpr_x }
+    rn: { bits: "9:5", type: gpr_x }
+    imm12: { bits: "21:10", type: imm }
+  operands: [rd, rn, imm12]
+  disasm: "adds {rd}, {rn}, #{imm12}"
+
+- name: sub_x
+  mnemonic: sub
+  length: 4
+  mask: 0xffc00000
+  match: 0xd1000000
+  extension: base
+  semantics: arm64_sub_imm
+  fields:
+    rd: { bits: "4:0", type: gpr_x }
+    rn: { bits: "9:5", type: gpr_x }
+    imm12: { bits: "21:10", type: imm }
+  operands: [rd, rn, imm12]
+  disasm: "sub {rd}, {rn}, #{imm12}"
+
+- name: subs_x
+  mnemonic: subs
+  length: 4
+  mask: 0xffc00000
+  match: 0xf1000000
+  extension: base
+  semantics: arm64_subs_imm
+  fields:
+    rd: { bits: "4:0", type: gpr_x }
+    rn: { bits: "9:5", type: gpr_x }
+    imm12: { bits: "21:10", type: imm }
+  operands: [rd, rn, imm12]
+  disasm: "subs {rd}, {rn}, #{imm12}"
+
+- name: movz_w
+  mnemonic: movz
+  length: 4
+  mask: 0xff800000
+  match: 0x52800000
+  extension: base
+  semantics: arm64_movz
+  fields:
+    rd: { bits: "4:0", type: gpr_w }
+    imm16: { bits: "20:5", type: imm }
+    hw: { bits: "22:21", type: imm, mul: 16 }
+  operands: [rd, imm16, hw]
+  disasm: "movz {rd}, #0x{imm16}, lsl #{hw}"
+
+- name: movz_x
+  mnemonic: movz
+  length: 4
+  mask: 0xff800000
+  match: 0xd2800000
+  extension: base
+  semantics: arm64_movz
+  fields:
+    rd: { bits: "4:0", type: gpr_x }
+    imm16: { bits: "20:5", type: imm }
+    hw: { bits: "22:21", type: imm, mul: 16 }
+  operands: [rd, imm16, hw]
+  disasm: "movz {rd}, #0x{imm16}, lsl #{hw}"
+
+- name: movk_w
+  mnemonic: movk
+  length: 4
+  mask: 0xff800000
+  match: 0x72800000
+  extension: base
+  semantics: arm64_movk
+  fields:
+    rd: { bits: "4:0", type: gpr_w }
+    imm16: { bits: "20:5", type: imm }
+    hw: { bits: "22:21", type: imm, mul: 16 }
+  operands: [rd, imm16, hw]
+  disasm: "movk {rd}, #0x{imm16}, lsl #{hw}"
+
+- name: movk_x
+  mnemonic: movk
+  length: 4
+  mask: 0xff800000
+  match: 0xf2800000
+  extension: base
+  semantics: arm64_movk
+  fields:
+    rd: { bits: "4:0", type: gpr_x }
+    imm16: { bits: "20:5", type: imm }
+    hw: { bits: "22:21", type: imm, mul: 16 }
+  operands: [rd, imm16, hw]
+  disasm: "movk {rd}, #0x{imm16}, lsl #{hw}"
+
+- name: stp_x
+  mnemonic: stp
+  length: 4
+  mask: 0xffc00000
+  match: 0xa9000000
+  extension: base
+  semantics: arm64_stp
+  fields:
+    rt: { bits: "4:0", type: gpr_x }
+    rt2: { bits: "14:10", type: gpr_x }
+    rn: { bits: "9:5", type: gpr_x }
+    imm7: { bits: "21:15", type: imm, signed: true, scale: 8 }
+  operands: [rt, rt2, rn, imm7]
+  disasm: "stp {rt}, {rt2}, [{rn}, #{imm7}]"
+
+- name: ldp_x
+  mnemonic: ldp
+  length: 4
+  mask: 0xffc00000
+  match: 0xa9400000
+  extension: base
+  semantics: arm64_ldp
+  fields:
+    rt: { bits: "4:0", type: gpr_x }
+    rt2: { bits: "14:10", type: gpr_x }
+    rn: { bits: "9:5", type: gpr_x }
+    imm7: { bits: "21:15", type: imm, signed: true, scale: 8 }
+  operands: [rt, rt2, rn, imm7]
+  disasm: "ldp {rt}, {rt2}, [{rn}, #{imm7}]"
+
+- name: ldpsw
+  mnemonic: ldpsw
+  length: 4
+  mask: 0xffc00000
+  match: 0x69400000
+  extension: base
+  semantics: arm64_ldpsw
+  fields:
+    rt: { bits: "4:0", type: gpr_x }
+    rt2: { bits: "14:10", type: gpr_x }
+    rn: { bits: "9:5", type: gpr_x }
+    imm7: { bits: "21:15", type: imm, signed: true, scale: 8 }
+  operands: [rt, rt2, rn, imm7]
+  disasm: "ldpsw {rt}, {rt2}, [{rn}, #{imm7}]"
+
+- name: str_w
+  mnemonic: str
+  length: 4
+  mask: 0xffc00000
+  match: 0xb9000000
+  extension: base
+  semantics: arm64_str
+  fields:
+    rt: { bits: "4:0", type: gpr_x }
+    rn: { bits: "9:5", type: gpr_x }
+    imm12: { bits: "21:10", type: imm, scale: 4 }
+  operands: [rt, rn, imm12]
+  disasm: "str {rt}, [{rn}, #{imm12}]"
+
+- name: str_x
+  mnemonic: str
+  length: 4
+  mask: 0xffc00000
+  match: 0xf9000000
+  extension: base
+  semantics: arm64_str
+  fields:
+    rt: { bits: "4:0", type: gpr_x }
+    rn: { bits: "9:5", type: gpr_x }
+    imm12: { bits: "21:10", type: imm, scale: 8 }
+  operands: [rt, rn, imm12]
+  disasm: "str {rt}, [{rn}, #{imm12}]"
+
+- name: ldr_w
+  mnemonic: ldr
+  length: 4
+  mask: 0xffc00000
+  match: 0xb9400000
+  extension: base
+  semantics: arm64_ldr
+  fields:
+    rt: { bits: "4:0", type: gpr_x }
+    rn: { bits: "9:5", type: gpr_x }
+    imm12: { bits: "21:10", type: imm, scale: 4 }
+  operands: [rt, rn, imm12]
+  disasm: "ldr {rt}, [{rn}, #{imm12}]"
+
+- name: ldr_x
+  mnemonic: ldr
+  length: 4
+  mask: 0xffc00000
+  match: 0xf9400000
+  extension: base
+  semantics: arm64_ldr
+  fields:
+    rt: { bits: "4:0", type: gpr_x }
+    rn: { bits: "9:5", type: gpr_x }
+    imm12: { bits: "21:10", type: imm, scale: 8 }
+  operands: [rt, rn, imm12]
+  disasm: "ldr {rt}, [{rn}, #{imm12}]"
+
+- name: ldrsw
+  mnemonic: ldrsw
+  length: 4
+  mask: 0xffc00000
+  match: 0xb9800000
+  extension: base
+  semantics: arm64_ldrsw
+  fields:
+    rt: { bits: "4:0", type: gpr_x }
+    rn: { bits: "9:5", type: gpr_x }
+    imm12: { bits: "21:10", type: imm, scale: 4 }
+  operands: [rt, rn, imm12]
+  disasm: "ldrsw {rt}, [{rn}, #{imm12}]"
+
+- name: svc
+  mnemonic: svc
+  length: 4
+  mask: 0xffe0001f
+  match: 0xd4000001
+  extension: base
+  semantics: arm64_svc
+  fields:
+    imm16: { bits: "20:5", type: imm }
+  operands: [imm16]
+  disasm: "svc #0x{imm16}"
+
+- name: hvc
+  mnemonic: hvc
+  length: 4
+  mask: 0xffe0001f
+  match: 0xd4000002
+  extension: base
+  semantics: arm64_hvc
+  fields:
+    imm16: { bits: "20:5", type: imm }
+  operands: [imm16]
+  disasm: "hvc #0x{imm16}"
+
+- name: smc
+  mnemonic: smc
+  length: 4
+  mask: 0xffe0001f
+  match: 0xd4000003
+  extension: base
+  semantics: arm64_smc
+  fields:
+    imm16: { bits: "20:5", type: imm }
+  operands: [imm16]
+  disasm: "smc #0x{imm16}"

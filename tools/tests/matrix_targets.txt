@@ -1,0 +1,7 @@
+# Five-ISA boot/run matrix targets.
+# isa|script|result|params
+x86-64|tools/tests/test_x86_64_serial_login.ps1|tests/test-x86-64-serial-result.txt|
+riscv64|tools/run_riscv_gui.ps1|tests/riscv-gui-result.txt|AutoExit
+arm64|tools/run_arm64_initrd_login.ps1|tests/arm64-initrd-result.txt|TimeoutSec=900
+loongarch64|tools/run_la64_gui.ps1|tests/la64-gui-result.txt|AutoExit
+linxisa|tools/run_linx_login_nogui.ps1|tests/linx-nogui-result.txt|

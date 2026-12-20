@@ -1,0 +1,37 @@
+name: linux-core
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bison flex ca-certificates \
+            libx11-dev libxpm-dev libxrandr-dev libsdl2-dev libreadline-dev \
+            python3-venv python3-yaml
+
+      - name: Verify instruction tables
+        run: python3 tools/insn_verify.py
+
+      - name: Configure, build and run core pytest
+        run: tools/ci_linux_core.sh
+
+      - name: Upload build/test logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-core-logs
+          path: |
+            logs/
+            tests/pytest/
+          if-no-files-found: ignore
